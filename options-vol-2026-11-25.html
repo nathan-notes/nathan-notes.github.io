@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>台股盤後＋美股盤前 選擇權與波動率晚報｜2026-11-25（三）</title>
+<style>
+/* chatgpt-site-style v2
+   Learned from neocloud-buyside-20261117 (chatgpt.site) typography and palette.
+   Original v1 left untouched at chatgpt-site-style.css.
+
+   Adopted: cool page bg, dark navy hero, soft status tints, fact/inference
+   callouts, stronger section grouping, slightly wider page, amber with
+   better contrast (#9a6700 on #fff8e6).
+
+   Kept: our usual up/down price colors (do not switch to the reference
+   status red/green). Body 17px for phone readability (reference was
+   implicit 16px, with 14px / 12px secondary). Non-sticky 2-column nav.
+   Full-width block amber boxes. Tables as cards at ≤720px, no page-level
+   sideways scroll. Labels stay ≥15px. Footer matches body at 17px, color #334155.
+*/
+:root{
+  --ink:#172033;
+  --muted:#64748b;
+  --muted-strong:#475569;
+  --line:#dce4ee;
+  --paper:#fff;
+  --bg:#eef3f8;
+  --navy:#11233f;
+  --blue:#2457a6;
+  --up:#c62828;
+  --down:#087f5b;
+  --amber:#9a6700;
+  --soft-red:#fff1f0;
+  --soft-amber:#fff8e6;
+  --soft-blue:#edf5ff;
+  --soft-green:#edf9f2;
+  --hero-1:#10233f;
+  --hero-2:#1f4f87;
+  --hero-accent:#77b5ff;
+  --card-tint:#fbfdff;
+  --shadow:0 8px 24px rgba(31,54,86,.06);
+  --shadow-hero:0 18px 45px rgba(17,35,63,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+.page{width:min(1180px,100%);margin:auto;padding:28px 20px 54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* hero: dark navy, white type, translucent thesis rail */
+.hero{padding:34px 36px;background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-hero);border:none;border-radius:22px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-110px;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow,.kicker{position:relative;z-index:1;font-size:15px;color:#fff;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.78}
+h1{position:relative;z-index:1;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;color:#fff}
+.hero h1{color:#fff}
+.date,.meta{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:650;opacity:.9}
+.subtitle{position:relative;z-index:1;margin:6px 0 0;font-size:16px;color:#fff;font-weight:700;opacity:.92;line-height:1.5}
+.thesis{position:relative;z-index:1;margin-top:18px;padding:13px 16px;border-left:4px solid var(--hero-accent);background:rgba(255,255,255,.1);border-radius:8px;font-size:18px;font-weight:700;line-height:1.65;color:#fff}
+.pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:6px 13px;font-weight:800;font-size:15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;line-height:1.45}
+.pill.kgi{background:rgba(237,245,255,.18);color:#fff;border-color:rgba(119,181,255,.45)}
+.pill.judge{background:rgba(255,248,230,.16);color:#fff;border-color:rgba(255,217,138,.4)}
+
+/* nav: non-sticky, compact 2-column pills */
+.nav, .page .nav{
+  position:static;
+  top:auto;
+  z-index:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 8px;
+  padding:0;
+  background:transparent;
+  backdrop-filter:none;
+  border-bottom:0;
+  overflow:visible;
+  flex-wrap:unset;
+}
+.nav a, .page .nav a{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 10px;
+  text-align:center;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+/* sections */
+.section{margin-top:22px;scroll-margin-top:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.head h2{margin:0;font-size:22px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;max-width:100%}
+.head span{font-size:15px;color:var(--muted);font-weight:700}
+h2{margin:0 0 16px;color:var(--navy);font-size:22px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.tag{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tag.fact{background:var(--soft-blue);color:var(--blue)}
+.tag.judge{background:var(--soft-amber);color:var(--amber)}
+
+/* status flags (minimum 15px) */
+.flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.4}
+.flag.bad{background:var(--soft-red);color:var(--up)}
+.flag.watch{background:var(--soft-amber);color:var(--amber)}
+.flag.better{background:var(--soft-green);color:var(--down)}
+
+/* stat tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:16px 16px;min-width:0;background:var(--card-tint)}
+.metric small{display:block;font-size:15px;color:var(--muted);font-weight:800}
+.metric b{display:block;font-size:23px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metric p{margin:5px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.metric p.up,.metric p.down,.metric p .up,.metric p .down{font-weight:800}
+.metric p.up,.metric p .up{color:var(--up)}
+.metric p.down,.metric p .down{color:var(--down)}
+
+/* list rows */
+.panel{padding:20px;background:var(--card-tint)}
+.panel h3{margin:0 0 12px;font-size:19px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:16px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+.row span:last-child{color:var(--muted);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.srow:first-of-type{border-top:0}
+.srow b{font-variant-numeric:tabular-nums}
+
+/* cards / themes / events */
+.theme{padding:18px;background:var(--card-tint)}
+.theme h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.theme p{margin:0;color:#334155;font-size:16.5px;line-height:1.7}
+.theme p+p{margin-top:8px}
+.theme ul{margin:8px 0 0;padding-left:22px}
+.theme li{margin:8px 0;line-height:1.7;font-size:16.5px;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:15px;font-weight:800;color:var(--blue)}
+.scenario{padding:18px;background:var(--card-tint)}
+.scenario b{display:block;font-size:20px;margin-bottom:6px;color:var(--navy)}
+.scenario p{font-size:16px;color:#334155;margin:0;line-height:1.7}
+.scenario.s-down{border-top:5px solid var(--down)}
+.scenario.s-amber{border-top:5px solid var(--amber)}
+.scenario.s-up{border-top:5px solid var(--up)}
+.event{padding:16px 18px}
+.event small{color:var(--muted);font-weight:800;font-size:15px}
+.event p{font-size:16.5px;color:#334155;margin:4px 0 0;line-height:1.7}
+
+/* fact / inference callouts (full-width blocks, never inline) */
+.callout, .callout-fact, .callout-infer, .warn, .note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:650;
+}
+.callout-fact, .callout.fact{background:var(--soft-blue);border:1px solid #d7e6f8;color:var(--navy)}
+.callout-infer, .callout.infer{background:#f6f7f9;border:1px solid var(--line);color:#334155}
+
+/* amber caution: full-width block, higher-contrast amber than v1 */
+.warn, .caution, .level{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--soft-amber);
+  border:2px solid #ecd7a3;
+  border-left:7px solid var(--amber);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5c3b00;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:750;
+  margin:10px 0 0;
+}
+.caution h2,.warn h2{margin:0 0 8px;color:var(--amber);font-size:20px}
+.caution ul,.warn ul,.plain ul{margin:8px 0 0;padding-left:22px}
+.caution li,.warn li,.plain li{margin:8px 0}
+.plain{padding:18px}.plain p{margin:0}
+.note{background:var(--soft-blue);border:1px solid #d7e6f8;border-left:7px solid var(--blue);color:#1e3a5f;font-weight:650}
+
+/* judgment box: same navy family as the hero, not a second palette */
+.decision{padding:24px 22px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:none;box-shadow:var(--shadow-hero)}
+.decision h2{margin:0 0 8px;font-size:22px;color:#fff}
+.decision .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 11px;background:#ffd98a;color:#4a3000;margin-bottom:10px}
+.decision p,.decision li{color:#e8eef6;font-size:16.5px;margin:0;line-height:1.7}
+.decision ul{margin:8px 0 0;padding-left:22px;color:#e8eef6}
+.decision li{margin:10px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.decision-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:14px;padding:15px}
+.decision-item small{display:block;color:#acd0f0;font-weight:800;font-size:15px;margin-bottom:3px}
+
+details.orig{margin-top:10px;font-size:15px;color:#334155}
+details.orig summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px}
+details.orig ul{padding-left:20px;margin:8px 0 0}
+details.orig li{margin:5px 0}
+
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#334155;font-size:17px;line-height:1.7}
+
+/* tables: desktop table + mobile cards; never min-width that forces page scroll */
+.tbl{max-width:100%;overflow-x:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:800}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155;overflow-wrap:anywhere;word-break:break-word}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:first-child{font-weight:750;color:var(--ink)}
+.mcards{display:none;gap:10px;margin-top:10px}
+.fincard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fincard h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.fincard .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fincard .kv:first-of-type{border-top:0}
+.fincard .kv span:last-child{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}
+
+*{overflow-wrap:anywhere}
+
+@media(max-width:850px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mtable{display:none !important}
+  .mcards{display:grid}
+  .fincard .kv{flex-direction:column;gap:2px}
+  .fincard .kv span:first-child{flex:none}
+  .fincard .kv span:last-child{text-align:left}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 38px}
+  .hero{padding:26px 20px;border-radius:20px}
+  h1,.hero h1{font-size:clamp(26px,8vw,34px)}
+  .grid2,.grid3,.grid4,.decision-grid{grid-template-columns:1fr}
+  .grid2,.grid4{gap:10px}
+  .metric{padding:14px 14px}
+  .metric b{font-size:21px}
+  .panel,.scenario,.decision{padding:18px 16px}
+  .head{align-items:start;flex-direction:column;gap:0}
+  .nav, .page .nav{margin:14px 0 8px;padding:0}
+}
+
+.callout-infer h3{margin:0 0 8px;font-size:18px;color:#334155}
+.callout-infer ol{margin:8px 0 0;padding-left:22px}
+.callout-infer li{margin:10px 0}
+.fincard .kv span:last-child{overflow-wrap:anywhere;word-break:break-word}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero card">
+  <h1>台股盤後＋美股盤前 選擇權與波動率晚報｜2026-11-25（三）</h1>
+  <div class="thesis">產出：台北時間 2026-11-25 約 20:26｜資料截止 20:25（台北）｜研究觀點，非下單指令；全程虛擬交易</div>
+  <div class="grid3" style="margin-top:16px">
+    <article class="metric card"><small>加權指數</small> <b>38,195.43</b><p class="down">跌 4.80%</p></article>
+    <article class="metric card"><small>台指期 202612</small> <b>38,062</b><p class="down">-2,262（-5.61%）</p></article>
+    <article class="metric card"><small>VIXTWN</small> <b>未取得</b><p>期交所當日檔回 HTTP 500</p></article>
+    <article class="metric card"><small>VIX</small> <b>26.36</b><p>盤前 Yahoo ^VIX 30.94</p></article>
+    <article class="metric card"><small>ES</small> <b>7,074.75</b><p class="down">-1.98%</p></article>
+    <article class="metric card"><small>共識 Put Wall</small> <b>7,000</b><p>（7/7 家）</p></article>
+  </div>
+</header>
+<nav class="nav" aria-label="頁面導覽">
+  <a href="#tw">台股盤後</a>
+  <a href="#us">美股盤前</a>
+  <a href="#gamma">S&amp;P 500 選擇權結構</a>
+  <a href="#strategy">策略觀察</a>
+  <a href="#conclude">結論</a>
+  <a href="#sources">資料來源</a>
+</nav>
+
+<section class="section" id="tw">
+  <div class="head"><h2>一、台股盤後（11/25 日盤）</h2></div>
+  <article class="theme card">
+    <h3>事實</h3>
+    <ul>
+      <li>加權指數收 38,195.43，較前日 40,122.35 跌 4.80%；日內高 39,983.91／低 36,681.90（Yahoo ^TWII，未以 TWSE 核對）。</li>
+      <li>台指期近月 202612：開 38,450、高 38,890、低 36,500、收 38,062（<span class="down">-2,262</span>，<span class="down">-5.61%</span>），結算價 38,123，未平倉 131,341 口；對現貨逆價差約 <span class="down">-133</span> 點（TAIFEX）。</li>
+      <li>前一夜盤（11/24 15:00–11/25 05:00）：開 40,772、高 40,900、低 37,730、收 38,482（<span class="down">-1,842</span>）。當晚 11/25 夜盤進行中，收盤<b>未取得</b>。</li>
+      <li>TXO Put/Call 比：成交量 84.13%（前日 65.30%）；未平倉 39.84%（前日 45.96%）。</li>
+      <li>外資台指期淨未平倉 <span class="down">-105,709</span> 口（前日 <span class="down">-103,182</span>，空單再增 2,527 口）；外資 TXO 買權淨 OI <span class="up">+13,059</span> 口（前日 <span class="up">+12,188</span>）、賣權淨 OI <span class="up">+2,725</span> 口（前日 <span class="up">+1,727</span>）。投信台指期淨多 <span class="up">+100,918</span> 口。</li>
+      <li>VIXTWN：期交所當日檔回 HTTP 500，<b>未取得</b>。</li>
+      <li>週選：<b>202611W4 已於今天 11/25 13:30 結算</b>，其 OI 不再作前瞻參考。下一個結算 <b>11/27（五）202611F4</b>：買權 OI 集中 43,000（5,874 口）、37,600（3,502）、37,800（3,412）；賣權 32,400（1,694）、34,500（367）。12/2 W1 買權 37,700（3,500 口）。12 月月選（12/16）OI 多在遠價外，參考性低。</li>
+    </ul>
+  </article>
+  <div class="callout-infer">
+    <p><b>判斷</b>：前一日漲停後一日回吐近半，外資空單續增、逆價差，賣權 OI 比下降、成交量 P/C 升，偏向追價保護需求；OI 集中價僅為籌碼參考，不等於支撐壓力。</p>
+  </div>
+</section>
+
+<section class="section" id="us">
+  <div class="head"><h2>二、美股盤前</h2></div>
+  <article class="theme card">
+    <ul>
+      <li>SPX 11/24 收 7,201.09（<span class="down">-0.50%</span>）；SPY 718.78、QQQ 638.10（Yahoo）。</li>
+      <li>期貨（Yahoo 延遲，台北約 20:25）：ES 7,074.75（前收 7,217.5，<span class="down">-1.98%</span>）；NQ 25,496.25（前收 26,275.75，<span class="down">-2.97%</span>）。</li>
+      <li>VIX（CBOE 收盤 11/24）26.36；VIX9D 26.68、VIX3M 25.47、VIX6M 26.19；VIX/VIX3M 1.035 <b>逆價差，連續 6 日</b>（11/17 1.019、11/18 1.011、11/19 1.052、11/20 1.160、11/23 1.044、11/24 1.035）。盤前 Yahoo ^VIX 30.94（延遲）。</li>
+      <li>VVIX 114.07（前日 117.36）、SKEW 139.16（140.37）、MOVE 98.84（100.91）。</li>
+      <li>VX 期貨（CBOE 11/24 結算）：Z6 23.98 → F7 23.64 → G7 23.52 → H7 23.33 → M7 22.99，單調向下、無駝峰；現貨高於全曲線。</li>
+      <li>SPX 實現波動（自算）：RV10 35.47%、RV20 31.79%。</li>
+      <li>事件：X 新聞摘要提及今晚美國 PCE、GDP 等數據（<b>未以官方行事曆核對</b>，時間未確認）；美股 11/26 感恩節休市、11/27 提早收盤（未官方核對）。X 新聞亦稱 NVDA 盤前續跌逾 5%（非官方來源）。個股財報隱含波動<b>未取得</b>。</li>
+    </ul>
+  </article>
+</section>
+
+<section class="section" id="gamma">
+  <div class="head"><h2>三、S&amp;P 500 選擇權結構（SPX，資料為 11/24 收盤後）</h2></div>
+  <div class="tbl card mtable"><table><thead><tr><th> 來源 </th><th> Put Wall </th><th> Call Wall </th><th> Gamma Flip </th><th> DTE 口徑 </th><th> 資料時點 </th></tr></thead><tbody><tr><td> Theta Vantage </td><td> 7,000 </td><td> 8,100 </td><td> 7,423.60 </td><td> 全期限 </td><td> 11/24 收盤 </td></tr><tr><td> ZeroGEX </td><td> 7,000 </td><td> 7,400 </td><td> 未公布（FLIP UNAVAILABLE） </td><td> 未明示 </td><td> 11/24 15:59 ET（延遲） </td></tr><tr><td> FlowTradePro </td><td> 7,000 </td><td> 7,300 </td><td> 7,545 </td><td> 0DTE（11/25） </td><td> 11/25 頁，spot 7,201 </td></tr><tr><td> SquawkFlow </td><td> 7,000 </td><td> 8,100 </td><td> 7,475 </td><td> 全鏈 </td><td> 結算 OI 11/24 09:19 ET；spot 16:04 ET </td></tr><tr><td> FirmTape </td><td> 7,000 </td><td> 7,300 </td><td> 7,191（volume book） </td><td> ≤120 天 </td><td> 11/24 16:14 ET </td></tr><tr><td> InsiderFinance </td><td> 7,000 </td><td> 8,100 </td><td> 7,419.18 </td><td> 全期限 </td><td> 11/24 21:16 UTC </td></tr><tr><td> OpenSera </td><td> 7,000 </td><td> 7,300 </td><td> 7,379 </td><td> 未明示 </td><td> 未明示（spot 7,201） </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> Theta Vantage </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 8,100 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,423.60 </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 全期限 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 11/24 收盤 </span></div></article><article class="fincard"><h3> ZeroGEX </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 7,400 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 未公布（FLIP UNAVAILABLE） </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 未明示 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 11/24 15:59 ET（延遲） </span></div></article><article class="fincard"><h3> FlowTradePro </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 7,300 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,545 </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 0DTE（11/25） </span></div><div class="kv"><span> 資料時點 </span><span class=""> 11/25 頁，spot 7,201 </span></div></article><article class="fincard"><h3> SquawkFlow </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 8,100 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,475 </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 全鏈 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 結算 OI 11/24 09:19 ET；spot 16:04 ET </span></div></article><article class="fincard"><h3> FirmTape </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 7,300 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,191（volume book） </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> ≤120 天 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 11/24 16:14 ET </span></div></article><article class="fincard"><h3> InsiderFinance </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 8,100 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,419.18 </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 全期限 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 11/24 21:16 UTC </span></div></article><article class="fincard"><h3> OpenSera </h3><div class="kv"><span> Put Wall </span><span class=""> 7,000 </span></div><div class="kv"><span> Call Wall </span><span class=""> 7,300 </span></div><div class="kv"><span> Gamma Flip </span><span class=""> 7,379 </span></div><div class="kv"><span> DTE 口徑 </span><span class=""> 未明示 </span></div><div class="kv"><span> 資料時點 </span><span class=""> 未明示（spot 7,201） </span></div></article></div>
+  <p style="margin-top:12px">排除：Tapelab 仍停在 11/19 到期資料。</p>
+  <article class="theme card" style="margin-top:12px">
+    <ul>
+      <li><b>共識 Put Wall 7,000（7/7 家）</b>，距 SPX 前收 <span class="down">-2.79%</span>，距 ES 盤前約 <span class="down">-1.06%</span>。</li>
+      <li><b>Call Wall 分裂</b>：8,100×3（全期限型，<span class="up">+12.5%</span>，遠月大 OI，近期參考性低）與 7,300×3（近期型，<span class="up">+1.37%</span>），另 ZeroGEX 7,400 → 依規則共識 null。較前日：OpenSera 7,400→7,300，其餘不變。</li>
+      <li>Gamma Flip：主群 7,379–7,475（TV、IF、OS、SQ；距現價 <span class="up">+2.5%</span>～<span class="up">+3.8%</span>）；前日 TV 7,428→7,424、IF 7,422→7,419、OS 7,446→7,379、SQ 7,486→7,475。FirmTape 7,191 為成交量口徑、FTP 7,545 為 0DTE 口徑，不混算。</li>
+      <li>隱含移動（第三方模型，非可交易報價）：TV IV ±1σ 7,097–7,305；OpenSera 1 日 ±189；FlowTradePro 0DTE ATM 跨式 ±81（1.12%）。SPX 鏈 OI、P/C、bid/ask <b>未取得</b>。</li>
+    </ul>
+  </article>
+  <div class="callout-infer" style="margin-top:12px">
+    <h3>機制與情境（判斷）</h3>
+    <ul>
+      <li>現價在多數 flip 下方、淨 GEX 為負 → 造市商避險傾向放大波動。ES 盤前已跌破 TV 1σ 下緣 7,097，若現貨開在 7,100 下方，7,000 Put Wall 是負 gamma 區的「磁吸／觀察位」，不是必然守住。</li>
+      <li>跌破 7,000 且 VIX 續升 → 負 gamma 加速風險擴大；守住並收回 7,100–7,200 → 可能進入 7,000–7,300 區間震盪。</li>
+      <li>收回 7,379–7,475 flip 區才轉向正 gamma 抑波；短期機率低。感恩節休市＋週五半日，部位與流動性重置，假日前後跳空風險較高。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="strategy">
+  <div class="head"><h2>四、選擇權策略觀察（研究觀點）</h2></div>
+  <div class="callout-infer">
+    <ul>
+      <li>1. SPX：VIX 26.36 仍低於 RV10/RV20，且倒掛 6 日、盤前 VIX 30.94 → 波動率相對實現<b>不算貴</b>，不宜裸賣波動；高 IV 不等於該賣。</li>
+      <li>2. 若需保護既有美股多頭：優先 <b>借方賣權價差</b>（例如以 7,000 附近為參考的短天期 put spread），有限成本；主要風險為反彈時權利金耗損。</li>
+      <li>3. 偏多反彈想法：可用 <b>買權價差</b> 以 7,300 Call Wall 區附近作上檔參考，避免追買裸 call；風險為負 gamma 下續跌。</li>
+      <li>4. 台指：VIXTWN 未取得，無法判斷貴賤；外資空單續增＋逆價差，F4（11/27）結算前以有限風險價差為主，不賣裸 put（符合不 sell put 限制）。</li>
+      <li>5. 主要風險：今晚數據（未核對）、NVDA／半導體消息、假日流動性變薄。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="conclude">
+  <div class="head"><h2>五、結論</h2></div>
+  <div class="callout-infer">
+    <p><b>台灣加權指數</b>：偏弱——加權 <span class="down">-4.80%</span>、台指期逆價差且外資空單續增。</p>
+    <ul>
+      <li>壓力：38,890（台指期 11/25 日盤高）；39,984（加權 11/25 高點，Yahoo）。</li>
+      <li>支撐：36,500（台指期 11/25 日盤低）；32,400（F4 賣權 OI 最大，僅籌碼參考）。</li>
+      <li>最近結算：11/27（五）F4；12/2 W1；12/16 月選。</li>
+    </ul>
+  </div>
+  <div class="callout-infer" style="margin-top:12px">
+    <p><b>美國 S&amp;P 500</b>：偏弱／高波動——現價低於 gamma flip 主群、淨 GEX 為負，ES 盤前 <span class="down">-1.98%</span>。現價參考：SPX 11/24 收 7,201.09；ES 盤前 7,074.75（台北約 20:25，延遲）。</p>
+    <ul>
+      <li>壓力：7,300（FTP／FirmTape／OpenSera Call Wall；TV 1σ 上緣 7,305）；7,379–7,475（Gamma Flip 主群）。</li>
+      <li>支撐：7,097（TV IV 1σ 下緣，ES 盤前已在其下）；7,000（7 家共識 Put Wall）。</li>
+    </ul>
+  </div>
+  <p style="margin-top:12px">以上為籌碼與模型推估的觀察位，不是必然守住的價位。</p>
+</section>
+
+<section class="section" id="sources">
+  <div class="head"><h2>資料來源</h2></div>
+  <article class="theme card">
+    <p>TAIFEX（期貨每日行情、夜盤、三大法人期貨／選擇權、P/C 比、選擇權每日交易行情下載）；CBOE VIX/VIX9D/VIX3M/VIX6M/VVIX/SKEW History CSV、CBOE VX settlement csv（11/24）；Yahoo Finance（^TWII、^GSPC、ES=F、NQ=F、^VIX、^MOVE、SPY、QQQ）；Theta Vantage、ZeroGEX、FlowTradePro、Tapelab、InsiderFinance、SquawkFlow、FirmTape、OpenSera；X 新聞摘要（事件，未官方核對）。</p>
+  </article>
+</section>
+
+<footer class="footer">
+<p>資料來源：TAIFEX（期貨每日行情、夜盤、三大法人期貨／選擇權、P/C 比、選擇權每日交易行情下載）；CBOE VIX/VIX9D/VIX3M/VIX6M/VVIX/SKEW History CSV、CBOE VX settlement csv（11/24）；Yahoo Finance（^TWII、^GSPC、ES=F、NQ=F、^VIX、^MOVE、SPY、QQQ）；Theta Vantage、ZeroGEX、FlowTradePro、Tapelab、InsiderFinance、SquawkFlow、FirmTape、OpenSera；X 新聞摘要（事件，未官方核對）。</p>
+<p>研究觀點，非下單指令</p>
+</footer>
+</main>
+</body>
+</html>
