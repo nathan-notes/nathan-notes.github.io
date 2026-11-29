@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>週日版｜完整交易週回顧與下週股債展望｜2026/11/29</title>
+<style>
+/* chatgpt-site-style v2
+   Learned from neocloud-buyside-20261117 (chatgpt.site) typography and palette.
+   Original v1 left untouched at chatgpt-site-style.css.
+
+   Adopted: cool page bg, dark navy hero, soft status tints, fact/inference
+   callouts, stronger section grouping, slightly wider page, amber with
+   better contrast (#9a6700 on #fff8e6).
+
+   Kept: our usual up/down price colors (do not switch to the reference
+   status red/green). Body 17px for phone readability (reference was
+   implicit 16px, with 14px / 12px secondary). Non-sticky 2-column nav.
+   Full-width block amber boxes. Tables as cards at ≤720px, no page-level
+   sideways scroll. Labels stay ≥15px. Footer matches body at 17px, color #334155.
+*/
+:root{
+  --ink:#172033;
+  --muted:#64748b;
+  --muted-strong:#475569;
+  --line:#dce4ee;
+  --paper:#fff;
+  --bg:#eef3f8;
+  --navy:#11233f;
+  --blue:#2457a6;
+  --up:#c62828;
+  --down:#087f5b;
+  --amber:#9a6700;
+  --soft-red:#fff1f0;
+  --soft-amber:#fff8e6;
+  --soft-blue:#edf5ff;
+  --soft-green:#edf9f2;
+  --hero-1:#10233f;
+  --hero-2:#1f4f87;
+  --hero-accent:#77b5ff;
+  --card-tint:#fbfdff;
+  --shadow:0 8px 24px rgba(31,54,86,.06);
+  --shadow-hero:0 18px 45px rgba(17,35,63,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+.page{width:min(1180px,100%);margin:auto;padding:28px 20px 54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* hero: dark navy, white type, translucent thesis rail */
+.hero{padding:34px 36px;background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-hero);border:none;border-radius:22px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-110px;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow,.kicker{position:relative;z-index:1;font-size:15px;color:#fff;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.78}
+h1{position:relative;z-index:1;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;color:#fff}
+.hero h1{color:#fff}
+.date,.meta{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:650;opacity:.9}
+.subtitle{position:relative;z-index:1;margin:6px 0 0;font-size:16px;color:#fff;font-weight:700;opacity:.92;line-height:1.5}
+.thesis{position:relative;z-index:1;margin-top:18px;padding:13px 16px;border-left:4px solid var(--hero-accent);background:rgba(255,255,255,.1);border-radius:8px;font-size:18px;font-weight:700;line-height:1.65;color:#fff}
+.pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:6px 13px;font-weight:800;font-size:15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;line-height:1.45}
+.pill.kgi{background:rgba(237,245,255,.18);color:#fff;border-color:rgba(119,181,255,.45)}
+.pill.judge{background:rgba(255,248,230,.16);color:#fff;border-color:rgba(255,217,138,.4)}
+
+/* nav: non-sticky, compact 2-column pills */
+.nav, .page .nav{
+  position:static;
+  top:auto;
+  z-index:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 8px;
+  padding:0;
+  background:transparent;
+  backdrop-filter:none;
+  border-bottom:0;
+  overflow:visible;
+  flex-wrap:unset;
+}
+.nav a, .page .nav a{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 10px;
+  text-align:center;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+/* sections */
+.section{margin-top:22px;scroll-margin-top:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.head h2{margin:0;font-size:22px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;max-width:100%}
+.head span{font-size:15px;color:var(--muted);font-weight:700}
+h2{margin:0 0 16px;color:var(--navy);font-size:22px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.tag{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tag.fact{background:var(--soft-blue);color:var(--blue)}
+.tag.judge{background:var(--soft-amber);color:var(--amber)}
+
+/* status flags (minimum 15px) */
+.flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.4}
+.flag.bad{background:var(--soft-red);color:var(--up)}
+.flag.watch{background:var(--soft-amber);color:var(--amber)}
+.flag.better{background:var(--soft-green);color:var(--down)}
+
+/* stat tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:16px 16px;min-width:0;background:var(--card-tint)}
+.metric small{display:block;font-size:15px;color:var(--muted);font-weight:800}
+.metric b{display:block;font-size:23px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metric p{margin:5px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.metric p.up,.metric p.down,.metric p .up,.metric p .down{font-weight:800}
+.metric p.up,.metric p .up{color:var(--up)}
+.metric p.down,.metric p .down{color:var(--down)}
+
+/* list rows */
+.panel{padding:20px;background:var(--card-tint)}
+.panel h3{margin:0 0 12px;font-size:19px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:16px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+.row span:last-child{color:var(--muted);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.srow:first-of-type{border-top:0}
+.srow b{font-variant-numeric:tabular-nums}
+
+/* cards / themes / events */
+.theme{padding:18px;background:var(--card-tint)}
+.theme h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.theme p{margin:0;color:#334155;font-size:16.5px;line-height:1.7}
+.theme p+p{margin-top:8px}
+.theme ul{margin:8px 0 0;padding-left:22px}
+.theme li{margin:8px 0;line-height:1.7;font-size:16.5px;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:15px;font-weight:800;color:var(--blue)}
+.scenario{padding:18px;background:var(--card-tint)}
+.scenario b{display:block;font-size:20px;margin-bottom:6px;color:var(--navy)}
+.scenario p{font-size:16px;color:#334155;margin:0;line-height:1.7}
+.scenario.s-down{border-top:5px solid var(--down)}
+.scenario.s-amber{border-top:5px solid var(--amber)}
+.scenario.s-up{border-top:5px solid var(--up)}
+.event{padding:16px 18px}
+.event small{color:var(--muted);font-weight:800;font-size:15px}
+.event p{font-size:16.5px;color:#334155;margin:4px 0 0;line-height:1.7}
+
+/* fact / inference callouts (full-width blocks, never inline) */
+.callout, .callout-fact, .callout-infer, .warn, .note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:650;
+}
+.callout-fact, .callout.fact{background:var(--soft-blue);border:1px solid #d7e6f8;color:var(--navy)}
+.callout-infer, .callout.infer{background:#f6f7f9;border:1px solid var(--line);color:#334155}
+
+/* amber caution: full-width block, higher-contrast amber than v1 */
+.warn, .caution, .level{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--soft-amber);
+  border:2px solid #ecd7a3;
+  border-left:7px solid var(--amber);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5c3b00;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:750;
+  margin:10px 0 0;
+}
+.caution h2,.warn h2{margin:0 0 8px;color:var(--amber);font-size:20px}
+.caution ul,.warn ul,.plain ul{margin:8px 0 0;padding-left:22px}
+.caution li,.warn li,.plain li{margin:8px 0}
+.plain{padding:18px}.plain p{margin:0}
+.note{background:var(--soft-blue);border:1px solid #d7e6f8;border-left:7px solid var(--blue);color:#1e3a5f;font-weight:650}
+
+/* judgment box: same navy family as the hero, not a second palette */
+.decision{padding:24px 22px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:none;box-shadow:var(--shadow-hero)}
+.decision h2{margin:0 0 8px;font-size:22px;color:#fff}
+.decision .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 11px;background:#ffd98a;color:#4a3000;margin-bottom:10px}
+.decision p,.decision li{color:#e8eef6;font-size:16.5px;margin:0;line-height:1.7}
+.decision ul{margin:8px 0 0;padding-left:22px;color:#e8eef6}
+.decision li{margin:10px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.decision-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:14px;padding:15px}
+.decision-item small{display:block;color:#acd0f0;font-weight:800;font-size:15px;margin-bottom:3px}
+
+details.orig{margin-top:10px;font-size:15px;color:#334155}
+details.orig summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px}
+details.orig ul{padding-left:20px;margin:8px 0 0}
+details.orig li{margin:5px 0}
+
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#334155;font-size:17px;line-height:1.7}
+
+/* tables: desktop table + mobile cards; never min-width that forces page scroll */
+.tbl{max-width:100%;overflow-x:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:800}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155;overflow-wrap:anywhere;word-break:break-word}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:first-child{font-weight:750;color:var(--ink)}
+.mcards{display:none;gap:10px;margin-top:10px}
+.fincard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fincard h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.fincard .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fincard .kv:first-of-type{border-top:0}
+.fincard .kv span:last-child{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}
+
+*{overflow-wrap:anywhere}
+
+@media(max-width:850px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mtable{display:none !important}
+  .mcards{display:grid}
+  .fincard .kv{flex-direction:column;gap:2px}
+  .fincard .kv span:first-child{flex:none}
+  .fincard .kv span:last-child{text-align:left}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 38px}
+  .hero{padding:26px 20px;border-radius:20px}
+  h1,.hero h1{font-size:clamp(26px,8vw,34px)}
+  .grid2,.grid3,.grid4,.decision-grid{grid-template-columns:1fr}
+  .grid2,.grid4{gap:10px}
+  .metric{padding:14px 14px}
+  .metric b{font-size:21px}
+  .panel,.scenario,.decision{padding:18px 16px}
+  .head{align-items:start;flex-direction:column;gap:0}
+  .nav, .page .nav{margin:14px 0 8px;padding:0}
+}
+
+.callout-fact p,.callout-infer p{margin:0 0 10px;line-height:1.7}
+.callout-fact p:last-child,.callout-infer p:last-child{margin-bottom:0}
+.callout-fact ul,.callout-infer ul{margin:8px 0 12px;padding-left:22px}
+.callout-fact li,.callout-infer li{margin:8px 0;line-height:1.7}
+ul.keepnum{list-style:none;padding-left:0}
+ul.keepnum li{padding-left:0}
+.fincard .kv span:last-child{overflow-wrap:anywhere;word-break:break-word}
+.metric b.up{color:var(--up)}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero card">
+  <h1>週日版｜完整交易週回顧與下週股債展望</h1>
+  <p class="subtitle"><b>2026/11/29｜Nan 整理｜精簡版</b></p>
+  <p class="subtitle">回顧美東 11/23–11/27｜週報酬以 11/20、11/27 收盤比較｜展望 11/30–12/04</p>
+  <div class="thesis"><b>上期週日報告低估反彈幅度，信用警戒仍有數據支持，本期美股由中性偏審慎調升至中性。</b></div>
+  <div class="grid3" style="margin-top:16px">
+    <article class="metric card"><small>標普 500</small> <b class="up">▲5.60%</b></article>
+    <article class="metric card"><small>那斯達克</small> <b class="up">▲6.68%</b></article>
+    <article class="metric card"><small>費城半導體</small> <b class="up">▲9.25%</b></article>
+    <article class="metric card"><small>恐慌指數</small> <b>23.81</b></article>
+    <article class="metric card"><small>11/27 收盤</small> <b>7,297.49 點</b><p>暫看 7,260–7,413 點震盪</p></article>
+    <article class="metric card"><small>美股</small> <b>中性</b><p>由中性偏審慎調升至中性</p></article>
+  </div>
+</header>
+<nav class="nav" aria-label="頁面導覽">
+  <a href="#review">一週市場回顧</a>
+  <a href="#decision">股債決策</a>
+  <a href="#levels">標普 500｜選擇權支撐與壓力</a>
+  <a href="#focus">下週五大焦點</a>
+  <a href="#nan">Nan 觀察與下週行動</a>
+</nav>
+
+<section class="section" id="review">
+  <div class="head"><h2>一週市場回顧</h2></div>
+  <div class="callout-fact">
+    <p>標普 500 <span class="up">▲5.60%</span>、那斯達克 <span class="up">▲6.68%</span>、費城半導體 <span class="up">▲9.25%</span>，十一大產業全數上漲，恐慌指數降至 23.81。不過，等權重 ETF（RSP）落後標普 500 ETF（SPY）0.31 個百分點，高收益債利差截至 11/26 仍擴大 1 個基點至 377 個基點。<b>上期週日報告低估反彈幅度，信用警戒仍有數據支持，本期美股由中性偏審慎調升至中性。</b></p>
+    <p>美國第三季經濟成長率上修至年化 4.3%，10 月核心個人消費支出物價年增 3.3%。2 年、10 年美債殖利率分別升至 4.69%、4.94%，顯示市場仍在衡量高利率可能維持多久。</p>
+  </div>
+</section>
+
+<section class="section" id="decision">
+  <div class="head"><h2>股債決策</h2></div>
+  <div class="callout-infer">
+    <p><b>美股｜中性，保留大型優質股核心。</b> 股市反彈已有多數產業參與，信用市場仍待確認。半導體、工業等循環股，等到高收益債利差收窄、財報顯示毛利與現金流改善，再考慮分批布局。</p>
+    <p><b>美元債｜維持中等久期。</b> 以短期國庫券及 <b>1–7 年美債分散到期</b>為主，精選投資級債，高收益債維持低配。若就業轉弱、通膨降溫且信用利差擴大，可考慮延長公債久期，同時降低信用品質較弱的公司債曝險。</p>
+  </div>
+</section>
+
+<section class="section" id="levels">
+  <div class="head"><h2>標普 500｜選擇權支撐與壓力</h2></div>
+  <div class="callout-fact">
+    <p><b>11/27 收盤 7,297.49 點，暫看 7,260–7,413 點震盪。</b></p>
+  </div>
+  <div class="tbl card mtable"><table><thead><tr><th> 關卡 </th><th> 點位 </th><th> 觀察重點 </th></tr></thead><tbody><tr><td> 第一壓力 </td><td> <b>7,398–7,413</b> </td><td> 選擇權模型顯示波動特性可能在此改變，觀察能否收盤站穩 </td></tr><tr><td> 第二壓力 </td><td> <b>7,500</b> </td><td> 選擇權部位集中，站穩第一道壓力後再看此區 </td></tr><tr><td> 第一支撐 </td><td> <b>7,260–7,285</b> </td><td> 短線支撐區，收盤低於 7,260 則提高警戒 </td></tr><tr><td> 下方關卡 </td><td> <b>7,200／7,000</b> </td><td> 7,200 為心理關卡，7,000 為賣權部位集中處 </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 第一壓力 </h3><div class="kv"><span> 點位 </span><span class=""> <b>7,398–7,413</b> </span></div><div class="kv"><span> 觀察重點 </span><span class=""> 選擇權模型顯示波動特性可能在此改變，觀察能否收盤站穩 </span></div></article><article class="fincard"><h3> 第二壓力 </h3><div class="kv"><span> 點位 </span><span class=""> <b>7,500</b> </span></div><div class="kv"><span> 觀察重點 </span><span class=""> 選擇權部位集中，站穩第一道壓力後再看此區 </span></div></article><article class="fincard"><h3> 第一支撐 </h3><div class="kv"><span> 點位 </span><span class=""> <b>7,260–7,285</b> </span></div><div class="kv"><span> 觀察重點 </span><span class=""> 短線支撐區，收盤低於 7,260 則提高警戒 </span></div></article><article class="fincard"><h3> 下方關卡 </h3><div class="kv"><span> 點位 </span><span class=""> <b>7,200／7,000</b> </span></div><div class="kv"><span> 觀察重點 </span><span class=""> 7,200 為心理關卡，7,000 為賣權部位集中處 </span></div></article></div>
+  <div class="callout-infer" style="margin-top:12px">
+    <p>兩套模型對波動方向的判讀分歧。上述價位以 11/27 資料為準，選擇權到期或重大數據公布後須更新。若先失守 <b>7,260</b>、再跌破 <b>7,200</b>，同時恐慌指數高於 <b>28</b>、高收益債利差升破 <b>390 個基點</b>，宜降低高波動部位。</p>
+  </div>
+</section>
+
+<section class="section" id="focus">
+  <div class="head"><h2>下週五大焦點</h2></div>
+  <div class="callout-fact">
+    <ul class="keepnum">
+      <li>1. <b>美國非農就業｜12/04 21:30。</b> 市場預期新增 9 萬人、失業率 4.1%，同步觀察時薪與前值修正。</li>
+      <li>2. <b>美國製造業與服務業景氣｜12/01、12/03 23:00。</b> 看新訂單能否持穩、價格壓力是否降溫。</li>
+      <li>3. <b>就業前哨｜12/01–12/03。</b> 交叉比對職缺、民間就業與初領失業金，判斷勞動市場是溫和降溫或加速轉弱。</li>
+      <li>4. <b>人工智慧與軟體財報｜12/02–12/03。</b> 關注 Marvell、Salesforce、Snowflake 等公司的指引、毛利與現金流。</li>
+      <li>5. <b>歐元區通膨與油價｜12/01 18:00 起。</b> 觀察核心通膨及產油國決議對長債殖利率的影響。產油國決議於原報告截點尚未公布。</li>
+    </ul>
+    <p><em>以上均為台灣時間。</em></p>
+  </div>
+</section>
+
+<section class="section" id="nan">
+  <div class="head"><h2>Nan 觀察與下週行動</h2></div>
+  <div class="callout-infer">
+    <p><b>三個判斷</b></p>
+    <ul class="keepnum">
+      <li>1. 股市已從恐慌轉向修復。若高收益債利差同步收窄，反彈延續的條件會更完整。</li>
+      <li>2. 經濟韌性有利企業獲利，也可能讓高利率維持更久。就業數據須搭配時薪與通膨解讀。</li>
+      <li>3. 標普 500 預估本益比為 <b>17.12 倍</b>，股價反彈時倍數未擴張。未來 12 個月每股盈餘是否上修，仍待同口徑數據確認。</li>
+    </ul>
+    <p><b>三項行動</b></p>
+    <ul class="keepnum">
+      <li>1. <b>股票保留核心。</b> 維持大型優質股配置，半導體與工業股等財報、上漲家數與信用利差同步改善，再分批布局。</li>
+      <li>2. <b>債券優先公債。</b> 短期國庫券和 1–7 年公債為主，精選投資級債，高收益債維持低配。</li>
+      <li>3. <b>非農前不追高。</b> 若標普 500 連續兩個交易日收在 <b>7,413 點</b>上方、等權重表現轉強，且高收益債利差降至 <b>360 個基點以下</b>，再考慮增加短線股票部位。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+<p><b>2026/11/29｜Nan 整理｜精簡版</b></p>
+<p>回顧美東 11/23–11/27｜週報酬以 11/20、11/27 收盤比較｜展望 11/30–12/04</p>
+<p>僅供個人學習</p>
+</footer>
+</main>
+</body>
+</html>
