@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>凱基盤後分析整理｜2026/12/11（五）</title>
+<style>
+/* chatgpt-site-style v2
+   Learned from neocloud-buyside-20261117 (chatgpt.site) typography and palette.
+   Original v1 left untouched at chatgpt-site-style.css.
+
+   Adopted: cool page bg, dark navy hero, soft status tints, fact/inference
+   callouts, stronger section grouping, slightly wider page, amber with
+   better contrast (#9a6700 on #fff8e6).
+
+   Kept: our usual up/down price colors (do not switch to the reference
+   status red/green). Body 17px for phone readability (reference was
+   implicit 16px, with 14px / 12px secondary). Non-sticky 2-column nav.
+   Full-width block amber boxes. Tables as cards at ≤720px, no page-level
+   sideways scroll. Labels stay ≥15px. Footer matches body at 17px, color #334155.
+*/
+:root{
+  --ink:#172033;
+  --muted:#64748b;
+  --muted-strong:#475569;
+  --line:#dce4ee;
+  --paper:#fff;
+  --bg:#eef3f8;
+  --navy:#11233f;
+  --blue:#2457a6;
+  --up:#c62828;
+  --down:#087f5b;
+  --amber:#9a6700;
+  --soft-red:#fff1f0;
+  --soft-amber:#fff8e6;
+  --soft-blue:#edf5ff;
+  --soft-green:#edf9f2;
+  --hero-1:#10233f;
+  --hero-2:#1f4f87;
+  --hero-accent:#77b5ff;
+  --card-tint:#fbfdff;
+  --shadow:0 8px 24px rgba(31,54,86,.06);
+  --shadow-hero:0 18px 45px rgba(17,35,63,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+.page{width:min(1180px,100%);margin:auto;padding:28px 20px 54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* hero: dark navy, white type, translucent thesis rail */
+.hero{padding:34px 36px;background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-hero);border:none;border-radius:22px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-110px;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow,.kicker{position:relative;z-index:1;font-size:15px;color:#fff;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.78}
+h1{position:relative;z-index:1;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;color:#fff}
+.hero h1{color:#fff}
+.date,.meta{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:650;opacity:.9}
+.subtitle{position:relative;z-index:1;margin:6px 0 0;font-size:16px;color:#fff;font-weight:700;opacity:.92;line-height:1.5}
+.thesis{position:relative;z-index:1;margin-top:18px;padding:13px 16px;border-left:4px solid var(--hero-accent);background:rgba(255,255,255,.1);border-radius:8px;font-size:18px;font-weight:700;line-height:1.65;color:#fff}
+.pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:6px 13px;font-weight:800;font-size:15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;line-height:1.45}
+.pill.kgi{background:rgba(237,245,255,.18);color:#fff;border-color:rgba(119,181,255,.45)}
+.pill.judge{background:rgba(255,248,230,.16);color:#fff;border-color:rgba(255,217,138,.4)}
+
+/* nav: non-sticky, compact 2-column pills */
+.nav, .page .nav{
+  position:static;
+  top:auto;
+  z-index:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 8px;
+  padding:0;
+  background:transparent;
+  backdrop-filter:none;
+  border-bottom:0;
+  overflow:visible;
+  flex-wrap:unset;
+}
+.nav a, .page .nav a{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 10px;
+  text-align:center;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+/* sections */
+.section{margin-top:22px;scroll-margin-top:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.head h2{margin:0;font-size:22px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;max-width:100%}
+.head span{font-size:15px;color:var(--muted);font-weight:700}
+h2{margin:0 0 16px;color:var(--navy);font-size:22px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.tag{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tag.fact{background:var(--soft-blue);color:var(--blue)}
+.tag.judge{background:var(--soft-amber);color:var(--amber)}
+
+/* status flags (minimum 15px) */
+.flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.4}
+.flag.bad{background:var(--soft-red);color:var(--up)}
+.flag.watch{background:var(--soft-amber);color:var(--amber)}
+.flag.better{background:var(--soft-green);color:var(--down)}
+
+/* stat tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:16px 16px;min-width:0;background:var(--card-tint)}
+.metric small{display:block;font-size:15px;color:var(--muted);font-weight:800}
+.metric b{display:block;font-size:23px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metric p{margin:5px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.metric p.up,.metric p.down,.metric p .up,.metric p .down{font-weight:800}
+.metric p.up,.metric p .up{color:var(--up)}
+.metric p.down,.metric p .down{color:var(--down)}
+
+/* list rows */
+.panel{padding:20px;background:var(--card-tint)}
+.panel h3{margin:0 0 12px;font-size:19px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:16px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+.row span:last-child{color:var(--muted);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.srow:first-of-type{border-top:0}
+.srow b{font-variant-numeric:tabular-nums}
+
+/* cards / themes / events */
+.theme{padding:18px;background:var(--card-tint)}
+.theme h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.theme p{margin:0;color:#334155;font-size:16.5px;line-height:1.7}
+.theme p+p{margin-top:8px}
+.theme ul{margin:8px 0 0;padding-left:22px}
+.theme li{margin:8px 0;line-height:1.7;font-size:16.5px;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:15px;font-weight:800;color:var(--blue)}
+.scenario{padding:18px;background:var(--card-tint)}
+.scenario b{display:block;font-size:20px;margin-bottom:6px;color:var(--navy)}
+.scenario p{font-size:16px;color:#334155;margin:0;line-height:1.7}
+.scenario.s-down{border-top:5px solid var(--down)}
+.scenario.s-amber{border-top:5px solid var(--amber)}
+.scenario.s-up{border-top:5px solid var(--up)}
+.event{padding:16px 18px}
+.event small{color:var(--muted);font-weight:800;font-size:15px}
+.event p{font-size:16.5px;color:#334155;margin:4px 0 0;line-height:1.7}
+
+/* fact / inference callouts (full-width blocks, never inline) */
+.callout, .callout-fact, .callout-infer, .warn, .note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:650;
+}
+.callout-fact, .callout.fact{background:var(--soft-blue);border:1px solid #d7e6f8;color:var(--navy)}
+.callout-infer, .callout.infer{background:#f6f7f9;border:1px solid var(--line);color:#334155}
+
+/* amber caution: full-width block, higher-contrast amber than v1 */
+.warn, .caution, .level{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--soft-amber);
+  border:2px solid #ecd7a3;
+  border-left:7px solid var(--amber);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5c3b00;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:750;
+  margin:10px 0 0;
+}
+.caution h2,.warn h2{margin:0 0 8px;color:var(--amber);font-size:20px}
+.caution ul,.warn ul,.plain ul{margin:8px 0 0;padding-left:22px}
+.caution li,.warn li,.plain li{margin:8px 0}
+.plain{padding:18px}.plain p{margin:0}
+.note{background:var(--soft-blue);border:1px solid #d7e6f8;border-left:7px solid var(--blue);color:#1e3a5f;font-weight:650}
+
+/* judgment box: same navy family as the hero, not a second palette */
+.decision{padding:24px 22px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:none;box-shadow:var(--shadow-hero)}
+.decision h2{margin:0 0 8px;font-size:22px;color:#fff}
+.decision .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 11px;background:#ffd98a;color:#4a3000;margin-bottom:10px}
+.decision p,.decision li{color:#e8eef6;font-size:16.5px;margin:0;line-height:1.7}
+.decision ul{margin:8px 0 0;padding-left:22px;color:#e8eef6}
+.decision li{margin:10px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.decision-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:14px;padding:15px}
+.decision-item small{display:block;color:#acd0f0;font-weight:800;font-size:15px;margin-bottom:3px}
+
+details.orig{margin-top:10px;font-size:15px;color:#334155}
+details.orig summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px}
+details.orig ul{padding-left:20px;margin:8px 0 0}
+details.orig li{margin:5px 0}
+
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#334155;font-size:17px;line-height:1.7}
+
+/* tables: desktop table + mobile cards; never min-width that forces page scroll */
+.tbl{max-width:100%;overflow-x:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:800}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155;overflow-wrap:anywhere;word-break:break-word}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:first-child{font-weight:750;color:var(--ink)}
+.mcards{display:none;gap:10px;margin-top:10px}
+.fincard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fincard h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.fincard .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fincard .kv:first-of-type{border-top:0}
+.fincard .kv span:last-child{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}
+
+*{overflow-wrap:anywhere}
+
+@media(max-width:850px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mtable{display:none !important}
+  .mcards{display:grid}
+  .fincard .kv{flex-direction:column;gap:2px}
+  .fincard .kv span:first-child{flex:none}
+  .fincard .kv span:last-child{text-align:left}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 38px}
+  .hero{padding:26px 20px;border-radius:20px}
+  h1,.hero h1{font-size:clamp(26px,8vw,34px)}
+  .grid2,.grid3,.grid4,.decision-grid{grid-template-columns:1fr}
+  .grid2,.grid4{gap:10px}
+  .metric{padding:14px 14px}
+  .metric b{font-size:21px}
+  .panel,.scenario,.decision{padding:18px 16px}
+  .head{align-items:start;flex-direction:column;gap:0}
+  .nav, .page .nav{margin:14px 0 8px;padding:0}
+}
+
+.callout-fact h3,.callout-infer h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.callout-fact p,.callout-infer p,.callout-fact li,.callout-infer li{margin:8px 0;line-height:1.7}
+.callout-fact ul,.callout-infer ul{margin:8px 0 0;padding-left:22px}
+.decision h3{margin:16px 0 8px;font-size:17px;color:#fff}
+.decision p,.decision li{overflow-wrap:anywhere}
+.decision .fincard,.decision .fincard h3{color:var(--navy)}
+.fincard .kv span:last-child{overflow-wrap:anywhere;word-break:break-word}
+.metric b.up{color:var(--up)}
+.metric b.down{color:var(--down)}
+.hero h1{overflow-wrap:anywhere}
+.hero .subtitle,.hero .thesis{overflow-wrap:anywhere}
+.warn.numcheck{background:#fff8e6;color:#9a6700;border-color:#ecd7a3}
+.warn.numcheck p{margin:0;color:#9a6700;line-height:1.7;font-size:17px}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero card">
+  <h1>凱基盤後分析整理｜<br>2026/12/11（五）</h1>
+  <p class="subtitle">《台股跳空重挫，空方缺口壓頂考驗前低支撐》</p>
+  <div class="thesis"><b>一句話結論</b><br>費半與台積電 ADR 重挫，台股跳空開低約 1 千點、盤中擴大到 2 千點，<b>加權 <span class="down">-2,065.73</span>（<span class="down">-5.31%</span>）收 36,814.39</b>，最低 36,743，留下凱基所說「近千點」的空方缺口；量 5,761.73 億反而略縮，凱基認為低檔承接弱、技術面明顯轉弱，<b>11/25 大量低點 36,681 是短線重要支撐，失守恐下探 11/23 低點 35,442</b>；電子 AI 族群在缺口回補前偏空，勿積極抄底。</div>
+  <div class="grid3" style="margin-top:16px">
+    <article class="metric card"><small>加權指數</small> <b>36,814.39</b> <p class="down">-2,065.73（-5.31%）</p></article>
+    <article class="metric card"><small>成交量</small> <b>5,761.73 億</b> <p>前一日 5,825.11 億</p></article>
+    <article class="metric card"><small>櫃買指數</small> <b>290.70</b> <p class="down">-19.57（-6.31%）</p></article>
+    <article class="metric card"><small>外資現貨</small> <b class="down">-501.88 億</b> <p>前一日 -82.98 億</p></article>
+    <article class="metric card"><small>台指期近月</small> <b>36,554</b> <p class="down">-2,414</p></article>
+    <article class="metric card"><small>凱基關鍵價位</small> <b>36,681</b> <p>再下 35,442</p></article>
+  </div>
+</header>
+<nav class="nav" aria-label="頁面導覽">
+  <a href="#market">台股盤勢重點</a>
+  <a href="#futures">期貨近月</a>
+  <a href="#tech">技術指標與均線</a>
+  <a href="#stocks">個股／產業建議</a>
+  <a href="#intl">日股／美股／國際</a>
+  <a href="#tomorrow">下週一觀察</a>
+  <a href="#review">復盤</a>
+  <a href="#buyside">Buy side 的判斷</a>
+</nav>
+
+<section class="section" id="market">
+  <div class="head"><h2>一、台股盤勢重點</h2></div>
+  <div class="tbl card mtable"><table><thead><tr><th> 項目 </th><th> 數字 </th><th> 變動 </th></tr></thead><tbody><tr><td> 加權指數 </td><td> 36,814.39 </td><td> <span class="down">-2,065.73</span>（<span class="down">-5.31%</span>） </td></tr><tr><td> 盤中最低 </td><td> 36,743 </td><td> 距 36,681 支撐僅 62 點 </td></tr><tr><td> 成交量 </td><td> 5,761.73 億 </td><td> 前一日 5,825.11 億，約 <span class="down">-1.1%</span> </td></tr><tr><td> 櫃買指數 </td><td> 290.70 </td><td> <span class="down">-19.57</span>（<span class="down">-6.31%</span>） </td></tr><tr><td> 櫃買成交 </td><td> 888.08 億 </td><td> 前一日 1,488.66 億，約 <span class="down">-40%</span> </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 加權指數 </h3><div class="kv"><span> 數字 </span><span class=""> 36,814.39 </span></div><div class="kv"><span> 變動 </span><span class=""> <span class="down">-2,065.73</span>（<span class="down">-5.31%</span>） </span></div></article><article class="fincard"><h3> 盤中最低 </h3><div class="kv"><span> 數字 </span><span class=""> 36,743 </span></div><div class="kv"><span> 變動 </span><span class=""> 距 36,681 支撐僅 62 點 </span></div></article><article class="fincard"><h3> 成交量 </h3><div class="kv"><span> 數字 </span><span class=""> 5,761.73 億 </span></div><div class="kv"><span> 變動 </span><span class=""> 前一日 5,825.11 億，約 <span class="down">-1.1%</span> </span></div></article><article class="fincard"><h3> 櫃買指數 </h3><div class="kv"><span> 數字 </span><span class=""> 290.70 </span></div><div class="kv"><span> 變動 </span><span class=""> <span class="down">-19.57</span>（<span class="down">-6.31%</span>） </span></div></article><article class="fincard"><h3> 櫃買成交 </h3><div class="kv"><span> 數字 </span><span class=""> 888.08 億 </span></div><div class="kv"><span> 變動 </span><span class=""> 前一日 1,488.66 億，約 <span class="down">-40%</span> </span></div></article></div>
+  <div class="callout-fact" style="margin-top:12px">
+    <ul>
+      <li><b>法人（不含盤後及鉅額）</b>：外資 <b><span class="down">-501.88</span> 億</b>（前一日 <span class="down">-82.98</span> 億，賣超再度擴大）、投信 <span class="down">-97.52</span> 億（前一日 <span class="up">+12.64</span> 億）、自營 <span class="down">-108.50</span> 億；三大法人合計約 <span class="down">-707.9</span> 億。</li>
+      <li>19 大類股無強勢類股；弱勢：塑膠 <span class="down">-8.89%</span>、玻璃陶瓷 <span class="down">-7.13%</span>、電子 <span class="down">-5.74%</span>；下跌家數超過 1,700 家。</li>
+      <li>成交比重：電子 60.94%（前一日 73.65%）、金融保險 3.71%、塑膠 2.02%。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="futures">
+  <div class="head"><h2>期貨（近月，PDF 表頭）</h2></div>
+  <div class="tbl card mtable"><table><thead><tr><th> 商品 </th><th> 收盤 </th><th> 漲跌 </th></tr></thead><tbody><tr><td> 台指期 </td><td> 36,554 </td><td> <span class="down">-2,414</span> </td></tr><tr><td> 電子期 </td><td> 2,244.55 </td><td> <span class="down">-176.2</span> </td></tr><tr><td> 金融期 </td><td> 2,987.35 </td><td> <span class="down">-87.51</span> </td></tr><tr><td> 富台指 </td><td> 3,113 </td><td> <span class="down">-210.5</span> </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 台指期 </h3><div class="kv"><span> 收盤 </span><span class=""> 36,554 </span></div><div class="kv"><span> 漲跌 </span><span class=""> <span class="down">-2,414</span> </span></div></article><article class="fincard"><h3> 電子期 </h3><div class="kv"><span> 收盤 </span><span class=""> 2,244.55 </span></div><div class="kv"><span> 漲跌 </span><span class=""> <span class="down">-176.2</span> </span></div></article><article class="fincard"><h3> 金融期 </h3><div class="kv"><span> 收盤 </span><span class=""> 2,987.35 </span></div><div class="kv"><span> 漲跌 </span><span class=""> <span class="down">-87.51</span> </span></div></article><article class="fincard"><h3> 富台指 </h3><div class="kv"><span> 收盤 </span><span class=""> 3,113 </span></div><div class="kv"><span> 漲跌 </span><span class=""> <span class="down">-210.5</span> </span></div></article></div>
+  <div class="callout-fact" style="margin-top:12px">
+    <p>→ 台指期比現貨低約 <b>260 點逆價差</b>（前一日約 <span class="up">+50</span> 正價差），<b>且已低於 36,681 支撐</b>。</p>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="head"><h2>技術指標與均線</h2></div>
+  <div class="callout-fact">
+    <p><b>技術指標</b>：9K 19.17／9D 36.09（K&lt;D，K 值進入 20 以下）；5RSI 22.26、10RSI 33.63；DIF <span class="down">-1,183.25</span>、MACD <span class="down">-1,160.79</span>、<b>D-M <span class="down">-22.46</span>（前一日 <span class="up">+119.69</span>，柱狀體翻負）</b>。</p>
+  </div>
+  <div style="margin-top:12px"><div class="tbl card mtable"><table><thead><tr><th> 均線 </th><th> 數值 </th><th> 方向 </th></tr></thead><tbody><tr><td> 5MA </td><td> 38,438.18 </td><td> ↓ </td></tr><tr><td> 10MA </td><td> 39,910.90 </td><td> ↓ </td></tr><tr><td> 20MA </td><td> 39,424.29 </td><td> ↓ </td></tr><tr><td> 60MA </td><td> 44,014.85 </td><td> ↓ </td></tr><tr><td> 120MA </td><td> 44,617.84 </td><td> ↓ </td></tr><tr><td> 240MA（年線） </td><td> 40,146.17 </td><td> ↑ </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 5MA </h3><div class="kv"><span> 數值 </span><span class=""> 38,438.18 </span></div><div class="kv"><span> 方向 </span><span class=""> ↓ </span></div></article><article class="fincard"><h3> 10MA </h3><div class="kv"><span> 數值 </span><span class=""> 39,910.90 </span></div><div class="kv"><span> 方向 </span><span class=""> ↓ </span></div></article><article class="fincard"><h3> 20MA </h3><div class="kv"><span> 數值 </span><span class=""> 39,424.29 </span></div><div class="kv"><span> 方向 </span><span class=""> ↓ </span></div></article><article class="fincard"><h3> 60MA </h3><div class="kv"><span> 數值 </span><span class=""> 44,014.85 </span></div><div class="kv"><span> 方向 </span><span class=""> ↓ </span></div></article><article class="fincard"><h3> 120MA </h3><div class="kv"><span> 數值 </span><span class=""> 44,617.84 </span></div><div class="kv"><span> 方向 </span><span class=""> ↓ </span></div></article><article class="fincard"><h3> 240MA（年線） </h3><div class="kv"><span> 數值 </span><span class=""> 40,146.17 </span></div><div class="kv"><span> 方向 </span><span class=""> ↑ </span></div></article></div></div>
+  <div class="callout-fact" style="margin-top:12px">
+    <p>→ 指數在所有均線之下，距 5MA 約 1,624 點（前一日約 388 點）、距年線約 3,332 點。</p>
+    <p><b>關鍵價位（凱基）</b>：支撐 11/25 大量低點 <b>36,681</b>、再下 11/23 低點 <b>35,442</b>；壓力為上方近千點空方缺口與短期均線（雙重壓力）。</p>
+  </div>
+</section>
+
+<section class="section" id="stocks">
+  <div class="head"><h2>二、個股／產業建議（凱基原文整理，無目標價／停損價）</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li><b>電子權值全面重挫、留空方缺口（不利指數轉多）</b>：台積電(2330)、聯發科(2454)、台達電(2308)、鴻海(2317)、日月光投控(3711)。</li>
+      <li><b>金融</b>：官股兆豐金(2886)、華南金(2880) 盤中翻黑，僅第一金(2892) 逆勢上漲。</li>
+      <li><b>AI 概念股（缺口回補前偏空，勿積極抄底）</b>：銅箔基板、IC 基板、光通訊、MLCC、砷化鎵、矽晶圓、記憶體、玻纖布、探針卡，指標股多跳空大跌甚至跌停鎖死。</li>
+      <li><b>資安股</b>：漲勢出現分歧；跌破 5 日線或高檔爆量黑 K，波段漲勢或將結束。</li>
+      <li><b>設計 IP</b>：創意(3443)、晶心科(6533) 跌停鎖死；智原(3035)、世芯-KY(3661) 跳空大跌，反彈告終；<b>力旺(3529) 開低走高守住 5 日線，反彈格局不變</b>。</li>
+      <li><b>出量收紅、可留意</b>：元太(8069)、德宏(5475)、楠梓電(2316)、所羅門(2359)。</li>
+      <li><b>強勢傳產（生技、成衣、電信）</b>：浩鼎(4174)、禾榮科(7799)、北極星藥業-KY(6550)、美時(1795)、易威(1799)、儒鴻(1476)、台灣大(3045)。</li>
+      <li><b>11 月營收亮眼逆勢漲</b>：微端(3285) 年增 333%、易發(6425) 年增 423%。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="intl">
+  <div class="head"><h2>三、日股／美股／國際</h2></div>
+  <div class="callout-fact">
+    <p>本份盤後沒有日股、美股專段，只提到跌勢起因是<b>費城半導體與台積電 ADR 重挫</b>（凱基未給數字）。</p>
+  </div>
+</section>
+
+<section class="section" id="tomorrow">
+  <div class="head"><h2>四、下週一觀察重點與風險</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li>36,681（11/25 大量低點）能否守住；台指期已收 36,554，週一開盤就會考驗。</li>
+      <li>低檔能否出現<b>放量承接</b>、逐步收復短期均線（凱基的扭轉條件）。</li>
+      <li>外資賣超是否延續擴大（今天 <span class="down">-501.88</span> 億）。</li>
+      <li>電金權值股是否出現止跌訊號；AI 族群缺口回補前不宜抄底。</li>
+      <li>風險：週末美股／費半若續跌，台股缺口後再破底。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section decision card" id="buyside">
+  <h2>五、Buy side 的判斷（非凱基觀點；只談大盤）</h2>
+  <h3 id="review">復盤（前一交易日的建議）</h3>
+  <p>來源：前一交易日凱基盤後。下表只用今天凱基的數字比對。</p>
+  <p>前日原文判斷：「<b>空頭結構中的弱勢反彈，偏空轉中性整理；收盤站上 39,250～39,268（5MA）且量能 ≥6,700 億才看短多，跌破 38,243 再轉空，中間觀望、不追高。</b>」</p>
+  <div class="tbl card mtable"><table><thead><tr><th> 前日建議／條件 </th><th> 今日實際（凱基） </th><th> 結果 </th></tr></thead><tbody><tr><td> 主判斷：空頭結構，偏空轉中性整理 </td><td> 收 <span class="down">-2,065.73</span>（<span class="down">-5.31%</span>），跳空留缺口 </td><td> 錯（結構對，但「轉中性」錯） </td></tr><tr><td> 擴量突破：收盤站上 39,268 且量 ≥6,700 億 → 短多 </td><td> 收 36,814.39、量 5,761.73 億 </td><td> 對（未觸發，沒做多就沒受傷） </td></tr><tr><td> 區間整理（基本盤）：38,243～39,250 </td><td> 收在 36,814，遠低於區間下緣 </td><td> 錯 </td></tr><tr><td> 破底轉弱：收盤跌破 38,243 → 降水位，下一支撐 36,681 </td><td> 跌破，盤中最低 36,743、收 36,814，剛好停在 36,681 之上 </td><td> 對（情境發生，支撐位置精準） </td></tr><tr><td> 中間觀望、不追高 </td><td> 開盤即跳空，沒有追高的機會成本 </td><td> 對 </td></tr><tr><td> 偏多跡象：外資賣超收斂（<span class="down">-83</span> 億） </td><td> 外資 <span class="down">-501.88</span> 億，賣超再擴大 </td><td> 錯 </td></tr><tr><td> 偏多跡象：台指期正價差約 50 點 </td><td> 轉為約 260 點逆價差 </td><td> 錯 </td></tr><tr><td> 偏空跡象：5／10／20MA 全下彎、9K&lt;9D </td><td> 均線續下彎，K 值跌到 19.17 </td><td> 對 </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 主判斷：空頭結構，偏空轉中性整理 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 收 <span class="down">-2,065.73</span>（<span class="down">-5.31%</span>），跳空留缺口 </span></div><div class="kv"><span> 結果 </span><span class=""> 錯（結構對，但「轉中性」錯） </span></div></article><article class="fincard"><h3> 擴量突破：收盤站上 39,268 且量 ≥6,700 億 → 短多 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 收 36,814.39、量 5,761.73 億 </span></div><div class="kv"><span> 結果 </span><span class=""> 對（未觸發，沒做多就沒受傷） </span></div></article><article class="fincard"><h3> 區間整理（基本盤）：38,243～39,250 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 收在 36,814，遠低於區間下緣 </span></div><div class="kv"><span> 結果 </span><span class=""> 錯 </span></div></article><article class="fincard"><h3> 破底轉弱：收盤跌破 38,243 → 降水位，下一支撐 36,681 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 跌破，盤中最低 36,743、收 36,814，剛好停在 36,681 之上 </span></div><div class="kv"><span> 結果 </span><span class=""> 對（情境發生，支撐位置精準） </span></div></article><article class="fincard"><h3> 中間觀望、不追高 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 開盤即跳空，沒有追高的機會成本 </span></div><div class="kv"><span> 結果 </span><span class=""> 對 </span></div></article><article class="fincard"><h3> 偏多跡象：外資賣超收斂（<span class="down">-83</span> 億） </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 外資 <span class="down">-501.88</span> 億，賣超再擴大 </span></div><div class="kv"><span> 結果 </span><span class=""> 錯 </span></div></article><article class="fincard"><h3> 偏多跡象：台指期正價差約 50 點 </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 轉為約 260 點逆價差 </span></div><div class="kv"><span> 結果 </span><span class=""> 錯 </span></div></article><article class="fincard"><h3> 偏空跡象：5／10／20MA 全下彎、9K&lt;9D </h3><div class="kv"><span> 今日實際（凱基） </span><span class=""> 均線續下彎，K 值跌到 19.17 </span></div><div class="kv"><span> 結果 </span><span class=""> 對 </span></div></article></div>
+  <p><b>評估</b>：昨天把「外資賣超收斂、櫃買轉強」看太重，將偏空下調成中性是錯的；均線全下彎的結構判斷和 36,681 這個下檔目標是對的。教訓是：空頭結構裡，一天的賣超收斂不足以降低偏空程度，要看到收復均線才算數。</p>
+  <h3>今日判斷（12/11 週五，供下週一參考）</h3>
+  <p><b>判斷：空頭加速、跌深超賣但未止跌；36,681 是最後短線防線，守住前不接刀；只有「守住 36,681＋放量收紅」才考慮小量搶反彈，反彈看 38,438（5MA）與缺口壓力就減碼。</b></p>
+  <div class="tbl card mtable"><table><thead><tr><th> 情境 </th><th> 條件 </th><th> 因應 </th></tr></thead><tbody><tr><td> 破底續跌 </td><td> 收盤跌破 36,681 </td><td> 不抄底、維持低水位；下一個支撐 35,442（11/23 低點） </td></tr><tr><td> 低檔震盪（基本盤） </td><td> 36,681～38,438，量能未明顯放大 </td><td> 觀望；等放量承接訊號，不追殺低點 </td></tr><tr><td> 跌深反彈 </td><td> 守住 36,681 且出現放量紅 K </td><td> 只做小量短打，壓力 38,438（5MA）與上方空方缺口，靠近就減碼；站回均線前不視為轉多 </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> 破底續跌 </h3><div class="kv"><span> 條件 </span><span class=""> 收盤跌破 36,681 </span></div><div class="kv"><span> 因應 </span><span class=""> 不抄底、維持低水位；下一個支撐 35,442（11/23 低點） </span></div></article><article class="fincard"><h3> 低檔震盪（基本盤） </h3><div class="kv"><span> 條件 </span><span class=""> 36,681～38,438，量能未明顯放大 </span></div><div class="kv"><span> 因應 </span><span class=""> 觀望；等放量承接訊號，不追殺低點 </span></div></article><article class="fincard"><h3> 跌深反彈 </h3><div class="kv"><span> 條件 </span><span class=""> 守住 36,681 且出現放量紅 K </span></div><div class="kv"><span> 因應 </span><span class=""> 只做小量短打，壓力 38,438（5MA）與上方空方缺口，靠近就減碼；站回均線前不視為轉多 </span></div></article></div>
+  <ul>
+    <li>偏空的跡象：近千點空方缺口；外資賣超 501.88 億、三大法人同步賣；台指期逆價差約 260 點且已低於 36,681；D-M 翻負；均線全下彎（年線除外）；櫃買 <span class="down">-6.31%</span> 且量縮 40%，中小型股承接很弱。</li>
+    <li>可能止跌的跡象：9K 19.17、5RSI 22.26 進入超賣區；盤中低點 36,743 暫守 36,681；量能沒有放大成恐慌量（但凱基解讀為承接弱，不是賣壓竭盡）。</li>
+    <li>關鍵價位：支撐 36,681、35,442；壓力 38,438（5MA）、39,424（20MA）、39,911（10MA）、40,146（年線）。</li>
+    <li>以上只談大盤，不涉及個別持股。</li>
+  </ul>
+</section>
+
+
+<footer class="footer">
+資料來源：凱基盤後分析 20261211，僅供參考，非投資建議。
+</footer>
+</main>
+</body>
+</html>
