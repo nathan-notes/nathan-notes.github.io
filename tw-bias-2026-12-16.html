@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>台股多空判斷｜2026/12/16（三）｜台北 06:20 製作</title>
+<style>
+/* chatgpt-site-style v2
+   Learned from neocloud-buyside-20261117 (chatgpt.site) typography and palette.
+   Original v1 left untouched at chatgpt-site-style.css.
+
+   Adopted: cool page bg, dark navy hero, soft status tints, fact/inference
+   callouts, stronger section grouping, slightly wider page, amber with
+   better contrast (#9a6700 on #fff8e6).
+
+   Kept: our usual up/down price colors (do not switch to the reference
+   status red/green). Body 17px for phone readability (reference was
+   implicit 16px, with 14px / 12px secondary). Non-sticky 2-column nav.
+   Full-width block amber boxes. Tables as cards at ≤720px, no page-level
+   sideways scroll. Labels stay ≥15px. Footer matches body at 17px, color #334155.
+*/
+:root{
+  --ink:#172033;
+  --muted:#64748b;
+  --muted-strong:#475569;
+  --line:#dce4ee;
+  --paper:#fff;
+  --bg:#eef3f8;
+  --navy:#11233f;
+  --blue:#2457a6;
+  --up:#c62828;
+  --down:#087f5b;
+  --amber:#9a6700;
+  --soft-red:#fff1f0;
+  --soft-amber:#fff8e6;
+  --soft-blue:#edf5ff;
+  --soft-green:#edf9f2;
+  --hero-1:#10233f;
+  --hero-2:#1f4f87;
+  --hero-accent:#77b5ff;
+  --card-tint:#fbfdff;
+  --shadow:0 8px 24px rgba(31,54,86,.06);
+  --shadow-hero:0 18px 45px rgba(17,35,63,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+.page{width:min(1180px,100%);margin:auto;padding:28px 20px 54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* hero: dark navy, white type, translucent thesis rail */
+.hero{padding:34px 36px;background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-hero);border:none;border-radius:22px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-110px;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow,.kicker{position:relative;z-index:1;font-size:15px;color:#fff;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.78}
+h1{position:relative;z-index:1;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;color:#fff}
+.hero h1{color:#fff}
+.date,.meta{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:650;opacity:.9}
+.subtitle{position:relative;z-index:1;margin:6px 0 0;font-size:16px;color:#fff;font-weight:700;opacity:.92;line-height:1.5}
+.thesis{position:relative;z-index:1;margin-top:18px;padding:13px 16px;border-left:4px solid var(--hero-accent);background:rgba(255,255,255,.1);border-radius:8px;font-size:18px;font-weight:700;line-height:1.65;color:#fff}
+.pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:6px 13px;font-weight:800;font-size:15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;line-height:1.45}
+.pill.kgi{background:rgba(237,245,255,.18);color:#fff;border-color:rgba(119,181,255,.45)}
+.pill.judge{background:rgba(255,248,230,.16);color:#fff;border-color:rgba(255,217,138,.4)}
+
+/* nav: non-sticky, compact 2-column pills */
+.nav, .page .nav{
+  position:static;
+  top:auto;
+  z-index:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 8px;
+  padding:0;
+  background:transparent;
+  backdrop-filter:none;
+  border-bottom:0;
+  overflow:visible;
+  flex-wrap:unset;
+}
+.nav a, .page .nav a{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 10px;
+  text-align:center;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+/* sections */
+.section{margin-top:22px;scroll-margin-top:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.head h2{margin:0;font-size:22px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;max-width:100%}
+.head span{font-size:15px;color:var(--muted);font-weight:700}
+h2{margin:0 0 16px;color:var(--navy);font-size:22px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.tag{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tag.fact{background:var(--soft-blue);color:var(--blue)}
+.tag.judge{background:var(--soft-amber);color:var(--amber)}
+
+/* status flags (minimum 15px) */
+.flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.4}
+.flag.bad{background:var(--soft-red);color:var(--up)}
+.flag.watch{background:var(--soft-amber);color:var(--amber)}
+.flag.better{background:var(--soft-green);color:var(--down)}
+
+/* stat tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:16px 16px;min-width:0;background:var(--card-tint)}
+.metric small{display:block;font-size:15px;color:var(--muted);font-weight:800}
+.metric b{display:block;font-size:23px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metric p{margin:5px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.metric p.up,.metric p.down,.metric p .up,.metric p .down{font-weight:800}
+.metric p.up,.metric p .up{color:var(--up)}
+.metric p.down,.metric p .down{color:var(--down)}
+
+/* list rows */
+.panel{padding:20px;background:var(--card-tint)}
+.panel h3{margin:0 0 12px;font-size:19px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:16px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+.row span:last-child{color:var(--muted);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.srow:first-of-type{border-top:0}
+.srow b{font-variant-numeric:tabular-nums}
+
+/* cards / themes / events */
+.theme{padding:18px;background:var(--card-tint)}
+.theme h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.theme p{margin:0;color:#334155;font-size:16.5px;line-height:1.7}
+.theme p+p{margin-top:8px}
+.theme ul{margin:8px 0 0;padding-left:22px}
+.theme li{margin:8px 0;line-height:1.7;font-size:16.5px;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:15px;font-weight:800;color:var(--blue)}
+.scenario{padding:18px;background:var(--card-tint)}
+.scenario b{display:block;font-size:20px;margin-bottom:6px;color:var(--navy)}
+.scenario p{font-size:16px;color:#334155;margin:0;line-height:1.7}
+.scenario.s-down{border-top:5px solid var(--down)}
+.scenario.s-amber{border-top:5px solid var(--amber)}
+.scenario.s-up{border-top:5px solid var(--up)}
+.event{padding:16px 18px}
+.event small{color:var(--muted);font-weight:800;font-size:15px}
+.event p{font-size:16.5px;color:#334155;margin:4px 0 0;line-height:1.7}
+
+/* fact / inference callouts (full-width blocks, never inline) */
+.callout, .callout-fact, .callout-infer, .warn, .note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:650;
+}
+.callout-fact, .callout.fact{background:var(--soft-blue);border:1px solid #d7e6f8;color:var(--navy)}
+.callout-infer, .callout.infer{background:#f6f7f9;border:1px solid var(--line);color:#334155}
+
+/* amber caution: full-width block, higher-contrast amber than v1 */
+.warn, .caution, .level{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--soft-amber);
+  border:2px solid #ecd7a3;
+  border-left:7px solid var(--amber);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5c3b00;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:750;
+  margin:10px 0 0;
+}
+.caution h2,.warn h2{margin:0 0 8px;color:var(--amber);font-size:20px}
+.caution ul,.warn ul,.plain ul{margin:8px 0 0;padding-left:22px}
+.caution li,.warn li,.plain li{margin:8px 0}
+.plain{padding:18px}.plain p{margin:0}
+.note{background:var(--soft-blue);border:1px solid #d7e6f8;border-left:7px solid var(--blue);color:#1e3a5f;font-weight:650}
+
+/* judgment box: same navy family as the hero, not a second palette */
+.decision{padding:24px 22px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:none;box-shadow:var(--shadow-hero)}
+.decision h2{margin:0 0 8px;font-size:22px;color:#fff}
+.decision .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 11px;background:#ffd98a;color:#4a3000;margin-bottom:10px}
+.decision p,.decision li{color:#e8eef6;font-size:16.5px;margin:0;line-height:1.7}
+.decision ul{margin:8px 0 0;padding-left:22px;color:#e8eef6}
+.decision li{margin:10px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.decision-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:14px;padding:15px}
+.decision-item small{display:block;color:#acd0f0;font-weight:800;font-size:15px;margin-bottom:3px}
+
+details.orig{margin-top:10px;font-size:15px;color:#334155}
+details.orig summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px}
+details.orig ul{padding-left:20px;margin:8px 0 0}
+details.orig li{margin:5px 0}
+
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#334155;font-size:17px;line-height:1.7}
+
+/* tables: desktop table + mobile cards; never min-width that forces page scroll */
+.tbl{max-width:100%;overflow-x:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:800}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155;overflow-wrap:anywhere;word-break:break-word}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:first-child{font-weight:750;color:var(--ink)}
+.mcards{display:none;gap:10px;margin-top:10px}
+.fincard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fincard h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.fincard .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fincard .kv:first-of-type{border-top:0}
+.fincard .kv span:last-child{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}
+
+*{overflow-wrap:anywhere}
+
+@media(max-width:850px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mtable{display:none !important}
+  .mcards{display:grid}
+  .fincard .kv{flex-direction:column;gap:2px}
+  .fincard .kv span:first-child{flex:none}
+  .fincard .kv span:last-child{text-align:left}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 38px}
+  .hero{padding:26px 20px;border-radius:20px}
+  h1,.hero h1{font-size:clamp(26px,8vw,34px)}
+  .grid2,.grid3,.grid4,.decision-grid{grid-template-columns:1fr}
+  .grid2,.grid4{gap:10px}
+  .metric{padding:14px 14px}
+  .metric b{font-size:21px}
+  .panel,.scenario,.decision{padding:18px 16px}
+  .head{align-items:start;flex-direction:column;gap:0}
+  .nav, .page .nav{margin:14px 0 8px;padding:0}
+}
+
+.callout-fact h3,.callout-infer h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.callout-fact p,.callout-infer p,.callout-fact li,.callout-infer li{margin:8px 0;line-height:1.7;overflow-wrap:anywhere}
+.callout-fact ul,.callout-infer ul{margin:8px 0 0;padding-left:22px}
+.hero h1{overflow-wrap:anywhere}
+.hero .subtitle{display:inline-block;font-size:16px;margin-top:8px}
+.hero .thesis{overflow-wrap:anywhere}
+.hero .srcnote{position:relative;z-index:1;margin:10px 0 0;font-size:15px;line-height:1.7;color:#fff;opacity:.92;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero card" id="top">
+  <h1>台股多空判斷｜2026/12/16（三）<br><span class="subtitle">台北 06:20 製作</span></h1>
+  <div class="thesis"><b>今日台股判斷：偏空（弱勢盤跌延續，今天 12 月結算）</b></div>
+  <p class="srcnote">資料來源：小晨晨報 2026-12-16（美東 12/15 週二收盤）｜前一交易日 2026-12-15：凱基盤後 2026-12-15、國泰期貨盤後 2026-12-15（交叉比對：選擇權與波動率晚報 2026-12-15）</p>
+  <p class="srcnote">資料完整性：主要來源日期都正確。夜盤用 TAIFEX 官方數字。</p>
+</header>
+<nav class="nav" aria-label="頁面導覽">
+  <a href="#s1">1. 結論</a>
+  <a href="#s2">2. 多空因素</a>
+  <a href="#s3">3. 均線與支撐壓力</a>
+  <a href="#s4">4. 台指期操作判讀</a>
+  <a href="#s5">5. 今日情境</a>
+  <a href="#s6">6. 風險與事件</a>
+  <a href="#s7">7. 與前一日判斷的差異</a>
+  <a href="#s8">8. 資料缺口</a>
+</nav>
+
+<section class="section" id="s1">
+  <div class="head"><h2>1. 結論</h2></div>
+  <div class="callout-infer">
+    <p><b>今日台股判斷：偏空（弱勢盤跌延續，今天 12 月結算）</b></p>
+    <p>昨天加權跌 926 點，收 36,102，跌破凱基 36,681 防線。外資現貨、外資期貨、外資選擇權三個方向一起轉空，散戶微台淨多卻升到 47%。美股昨晚再跌（S&amp;P <span class="down">−1.30%</span>），台指期夜盤收 35,788，比現貨低約 314 點，低點 35,730。</p>
+    <p><b>信心：中</b>。方向偏空的依據很一致，但離凱基波段低點 35,442 只剩約 660 點，技術指標極度超賣（9K 10.21），加上今天 13:30 結算，日內容易急殺後急拉。<b>不建議在 35,442 附近追空。</b></p>
+  </div>
+</section>
+
+<section class="section" id="s2">
+  <div class="head"><h2>2. 多空因素</h2></div>
+  <div class="callout-fact">
+    <h3><b>空方（事實）</b></h3>
+    <ul><li>加權收 36,102.06（<span class="down">−2.50%</span>），19 大類全跌，櫃買 <span class="down">−2.16%</span>，量 6,019.83 億（凱基），屬無量盤跌。MACD 柱狀體從 <span class="down">−89.51</span> 擴大到 <span class="down">−178.23</span>，負值加大（凱基）。</li><li>外資現貨 <span class="down">−89.77</span> 億，投信 <span class="down">−213.99</span> 億（凱基／國泰；TWSE 口徑 <span class="down">−198.70</span> 億，晚報）。外資台指期淨空增加 1,497 口，到 93,429 口（國泰）。</li><li>微台散戶淨多從 36.93% 升到 47.34%，散戶又在接多；P/C 從 0.61 降到 0.59（國泰）。十大特法近月淨多 11,526 口轉成淨空 1,241 口，全部契約淨多減少 9,570 口（晚報）。</li><li>美股：S&amp;P 6,893.46（<span class="down">−1.30%</span>）、道瓊 <span class="down">−786</span> 點、NVDA <span class="down">−3.56%</span>、TSM ADR <span class="down">−1.79%</span>。S&amp;P 連 8 日收在年線下，VIX 25.30（小晨）。</li><li>核心 PPI 月增 0.4%，預期是 0.2%。CME 1 月升一碼機率 80.4%，但這個數字是 PPI 公布前的資料。美元指數 105.75，在高檔（小晨）。新台幣 TAIFEX 參考匯率 33.118，貶 0.078 元（晚報）。</li></ul>
+  </div>
+  <div class="callout-fact" style="margin-top:12px">
+    <h3><b>多方（事實）</b></h3>
+    <ul><li>技術指標極度超賣：9K 10.21、5RSI 20.56（凱基）。</li><li>夜盤只跌 196 點（<span class="down">−0.54%</span>），跌幅比美股小。費半只跌 0.52%，AMD <span class="up">+1.78%</span>、MU <span class="up">+0.49%</span>，ORCL 財報後 <span class="up">+9.86%</span>（小晨、TAIFEX）。</li><li>外資淨空 93,429 口，還低於前高 96,653 口，台指期全市場 OI 持平（<span class="down">−392</span> 口），沒有大量新空單進場（國泰）。</li><li>美債殖利率小跌：10 年期 4.84%（<span class="down">−2</span>bp）、2 年期 4.67%（<span class="down">−5</span>bp）（小晨）。</li></ul>
+  </div>
+  <div class="callout-infer" style="margin-top:12px">
+    <p><b>判斷</b>：這次籌碼、價格、均線三方面都轉弱，跟 12/15 只有「價格弱、籌碼有撐」不同，所以從中性偏空下調到偏空。超賣和接近前低只代表可能有反彈，還不是止跌訊號。</p>
+  </div>
+</section>
+
+<section class="section" id="s3">
+  <div class="head"><h2>3. 均線與支撐壓力</h2></div>
+  <div class="callout-fact">
+    <p><b>加權（12/15 收 36,102.06）</b>：MA5 37,492↓｜MA10 38,958↓｜MA20 39,024↓｜MA50 42,954↓｜MA200 42,110↑（晚報用 Yahoo 自算，MA5 和凱基的 37,491.61 一致；凱基的 240MA 是 40,220↑）。指數在所有均線之下，離 MA5 約 <span class="down">−3.7%</span>。</p>
+    <p><b>S&amp;P 500（6,893.46）</b>：MA5 7,050↓｜MA10 7,183↓｜MA20 7,213↓｜MA50 7,477↓｜MA200 7,375（大致持平；小晨說微升）。指數在所有均線之下（Yahoo 自算，MA20／50／200 和小晨一致），也在 Gamma Flip 約 7,290 之下（晚報，12/14 資料）。</p>
+    <ul><li><b>壓力 1：35,980～36,102</b>。依據：12/15 低點和收盤。夜盤跌到這裡之下，開盤回到這裡就是回補缺口。月選賣權在 35,950～36,000 增倉，結算前可能有攻防（晚報）。</li><li><b>壓力 2：36,600～36,700</b>。依據：12/15 高點 36,694.5、凱基已失守的 36,681、月選買權最大 OI 在 36,600（6,546 口，當日 <span class="up">+2,888</span>）（晚報、凱基）。更上面是 37,000～37,104，再上去是 MA5 37,492。</li><li><b>支撐 1：35,600～35,730</b>。依據：夜盤低點 35,730（TAIFEX）、月選賣權在 35,600 增倉 432 口（晚報）。</li><li><b>支撐 2：35,181～35,442</b>。依據：凱基的波段低點 35,442、國泰說的「11 月低點」、VIXTWN 1σ 下緣約 35,181（晚報）。</li></ul>
+  </div>
+  <div class="callout-infer" style="margin-top:12px">
+    <ul><li><b>關鍵價位</b>：收盤站回 36,102，代表夜盤缺口回補，跌勢暫緩。收盤站上 36,700，才算短線止跌反彈。收盤跌破 35,442，代表波段破底，凱基沒有給下一個支撐，要等新低和量能確認。</li></ul>
+  </div>
+</section>
+
+<section class="section" id="s4">
+  <div class="head"><h2>4. 台指期操作判讀</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li>法人淨未平倉（12/15）：外資 <span class="down">−93,429</span> 口（<span class="down">−1,497</span>）｜投信 <span class="up">+92,265</span> 口（<span class="down">−4,810</span>）｜自營 <span class="up">+375</span> 口（<span class="up">+2,610</span>）（國泰、晚報）。</li>
+      <li>夜盤（TAIFEX，12/15 15:00～12/16 05:00）：202612 收 35,788，比結算價 35,984 跌 196 點，高 36,448、低 35,730，量 31,487 口。比現貨 36,102 低約 314 點（自行計算）。202701 收 35,954（<span class="down">−187</span>）。日盤逆價差是 <span class="down">−135</span> 點。</li>
+      <li>散戶多空比：小台 <span class="down">−3.50%</span>（前一天 <span class="down">−12.95%</span>）、微台 <span class="up">+47.34%</span>（前一天 <span class="up">+36.93%</span>）（國泰）。從反向指標看偏空。</li>
+      <li>選擇權：OI P/C 0.59（國泰；晚報 58.52%）、成交量 P/C 100.34%、VIXTWN 40.49（<span class="up">+0.39</span>），1σ 約 ±921 點（晚報）。月選最大 OI 是買權 36,600、賣權 28,000。F3 週選（12/18）買權最大在 36,500（3,682 口）、賣權最大在 36,000（409 口），OI 很薄。今天結算後部位重置，OI 只當參考。</li>
+    </ul>
+  </div>
+  <div class="callout-infer" style="margin-top:12px">
+    <ul><li><b>多方轉強條件</b>：收盤站上 36,700，外資現貨轉買，淨空降回 92,000 口以下，微台淨多降到 35% 以下。</li><li><b>空方轉弱條件</b>（續跌）：收盤跌破 35,442，外資淨空突破 96,653 口，而且全市場 OI 增加。</li><li><b>失效價位</b>（研究觀察位）：偏空看法在收盤站上 36,700 時失效，最寬看到 37,104（12/14 結算價）。逢低多單收盤跌破 35,442 就失效（凱基波段低點）。</li></ul>
+  </div>
+</section>
+
+<section class="section" id="s5">
+  <div class="head"><h2>5. 今日情境</h2></div>
+  <div class="callout-infer">
+    <ul><li><b>偏空（主情境）</b>：開低在 35,600～36,102 之間弱勢整理，或往 35,442 測試。觸發條件是台積電等權值股沒站回 5 日線、外資續賣。</li><li><b>震盪</b>：結算日在 35,730～36,450 之間來回（大致是夜盤區間）。觸發條件是 35,950～36,000 有結算部位防守。</li><li><b>偏多（反彈）</b>：測試前低時明顯放量，收長下影線或紅 K，收回 36,102 以上。觸發條件是成交值明顯高於 6,000 億、外資賣超收斂（凱基的止跌條件）。</li></ul>
+  </div>
+</section>
+
+<section class="section" id="s6">
+  <div class="head"><h2>6. 風險與事件</h2></div>
+  <div class="callout-fact">
+    <ul><li><b>今天（12/16，週三）13:30 是 12 月月選與期貨結算</b>，結算後近月換成 202701，OI 和價差數字會跳動。12/18（五）是 F3 週選結算，也是美股季度到期（三巫日）。</li><li>美國（台北時間）：今晚 21:30 零售銷售，22:15 工業生產，22:45 PMI 初值；Jabil、Lennar 財報。12/17 Lutnick 赴參院說明 Nvidia 晶片案。12/18 清晨 Micron、Nike 財報（小晨）。</li><li>ES 6,963.75、NQ 26,055.25（Yahoo，台北 05:59）。Yahoo 的連續合約可能已經換到 3 月合約，漲跌不能直接比，所以不列漲跌。TWD=X 33.101（Yahoo，台北 06:08）。</li><li>HY OAS 3.85%，連 4 日擴大（紅燈門檻 4.5%）。銀行股進入熊市，美元在高檔，外資匯出壓力還在（小晨）。</li></ul>
+  </div>
+</section>
+
+<section class="section" id="s7">
+  <div class="head"><h2>7. 與前一日判斷的差異</h2></div>
+  <div class="callout-infer">
+    <ul><li>12/15 判斷「中性偏空」，主情境是收在 36,500～37,000。實際收 36,102，觸發「再破底」情境（收盤跌破 36,500）。方向對，但跌幅低估了。「籌碼面有撐」的判斷錯了：外資前一天的回補只維持一天。</li><li>今天從<b>中性偏空下調到偏空</b>。理由是外資現貨、期貨、選擇權同步轉空，散戶反向接多，36,681 已經失守。</li></ul>
+  </div>
+</section>
+
+<section class="section" id="s8">
+  <div class="head"><h2>8. 資料缺口</h2></div>
+  <div class="callout-fact">
+    <ul><li>ES／NQ 的漲跌沒有計算，原因是 Yahoo 連續合約的口徑有疑問（可能已轉倉）。</li><li>投信現貨口徑不同：凱基／國泰 <span class="down">−213.99</span> 億，TWSE <span class="down">−198.70</span> 億。成交值：凱基 6,019.83 億、國泰 6,225.53 億、TWSE 6,280.26 億。</li><li>CME FedWatch 的資料時間早於 PPI 公布，還沒反映 PPI 後的變化（小晨）。</li><li>國泰的週選大量區口徑沒有說明，價外五檔明細欄位對不齊，兩者都沒有納入判斷。凱基沒有給盤中高低點，高低點用晚報（Yahoo）和國泰的數字。</li></ul>
+  </div>
+</section>
+
+<footer class="footer">
+<p>資料來源：小晨晨報 2026-12-16、凱基盤後 2026-12-15、國泰期貨盤後 2026-12-15、選擇權與波動率晚報 2026-12-15、TAIFEX</p>
+<p>研究觀點，非下單指令</p>
+</footer>
+</main>
+</body>
+</html>
