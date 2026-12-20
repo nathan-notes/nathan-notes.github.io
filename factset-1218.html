@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>FactSet Earnings Insight 12/18/2026</title>
+<style>
+/* chatgpt-site-style v2
+   Learned from neocloud-buyside-20261117 (chatgpt.site) typography and palette.
+   Original v1 left untouched at chatgpt-site-style.css.
+
+   Adopted: cool page bg, dark navy hero, soft status tints, fact/inference
+   callouts, stronger section grouping, slightly wider page, amber with
+   better contrast (#9a6700 on #fff8e6).
+
+   Kept: our usual up/down price colors (do not switch to the reference
+   status red/green). Body 17px for phone readability (reference was
+   implicit 16px, with 14px / 12px secondary). Non-sticky 2-column nav.
+   Full-width block amber boxes. Tables as cards at ≤720px, no page-level
+   sideways scroll. Labels stay ≥15px. Footer matches body at 17px, color #334155.
+*/
+:root{
+  --ink:#172033;
+  --muted:#64748b;
+  --muted-strong:#475569;
+  --line:#dce4ee;
+  --paper:#fff;
+  --bg:#eef3f8;
+  --navy:#11233f;
+  --blue:#2457a6;
+  --up:#c62828;
+  --down:#087f5b;
+  --amber:#9a6700;
+  --soft-red:#fff1f0;
+  --soft-amber:#fff8e6;
+  --soft-blue:#edf5ff;
+  --soft-green:#edf9f2;
+  --hero-1:#10233f;
+  --hero-2:#1f4f87;
+  --hero-accent:#77b5ff;
+  --card-tint:#fbfdff;
+  --shadow:0 8px 24px rgba(31,54,86,.06);
+  --shadow-hero:0 18px 45px rgba(17,35,63,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+.page{width:min(1180px,100%);margin:auto;padding:28px 20px 54px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* hero: dark navy, white type, translucent thesis rail */
+.hero{padding:34px 36px;background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-hero);border:none;border-radius:22px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-110px;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow,.kicker{position:relative;z-index:1;font-size:15px;color:#fff;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.78}
+h1{position:relative;z-index:1;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;color:#fff}
+.hero h1{color:#fff}
+.date,.meta{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:650;opacity:.9}
+.subtitle{position:relative;z-index:1;margin:6px 0 0;font-size:16px;color:#fff;font-weight:700;opacity:.92;line-height:1.5}
+.thesis{position:relative;z-index:1;margin-top:18px;padding:13px 16px;border-left:4px solid var(--hero-accent);background:rgba(255,255,255,.1);border-radius:8px;font-size:18px;font-weight:700;line-height:1.65;color:#fff}
+.pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:6px 13px;font-weight:800;font-size:15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;line-height:1.45}
+.pill.kgi{background:rgba(237,245,255,.18);color:#fff;border-color:rgba(119,181,255,.45)}
+.pill.judge{background:rgba(255,248,230,.16);color:#fff;border-color:rgba(255,217,138,.4)}
+
+/* nav: non-sticky, compact 2-column pills */
+.nav, .page .nav{
+  position:static;
+  top:auto;
+  z-index:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:14px 0 8px;
+  padding:0;
+  background:transparent;
+  backdrop-filter:none;
+  border-bottom:0;
+  overflow:visible;
+  flex-wrap:unset;
+}
+.nav a, .page .nav a{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 10px;
+  text-align:center;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+/* sections */
+.section{margin-top:22px;scroll-margin-top:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.head h2{margin:0;font-size:22px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;max-width:100%}
+.head span{font-size:15px;color:var(--muted);font-weight:700}
+h2{margin:0 0 16px;color:var(--navy);font-size:22px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.tag{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tag.fact{background:var(--soft-blue);color:var(--blue)}
+.tag.judge{background:var(--soft-amber);color:var(--amber)}
+
+/* status flags (minimum 15px) */
+.flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.4}
+.flag.bad{background:var(--soft-red);color:var(--up)}
+.flag.watch{background:var(--soft-amber);color:var(--amber)}
+.flag.better{background:var(--soft-green);color:var(--down)}
+
+/* stat tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:16px 16px;min-width:0;background:var(--card-tint)}
+.metric small{display:block;font-size:15px;color:var(--muted);font-weight:800}
+.metric b{display:block;font-size:23px;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metric p{margin:5px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.metric p.up,.metric p.down,.metric p .up,.metric p .down{font-weight:800}
+.metric p.up,.metric p .up{color:var(--up)}
+.metric p.down,.metric p .down{color:var(--down)}
+
+/* list rows */
+.panel{padding:20px;background:var(--card-tint)}
+.panel h3{margin:0 0 12px;font-size:19px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:16px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+.row span:last-child{color:var(--muted);font-size:15px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.srow:first-of-type{border-top:0}
+.srow b{font-variant-numeric:tabular-nums}
+
+/* cards / themes / events */
+.theme{padding:18px;background:var(--card-tint)}
+.theme h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.theme p{margin:0;color:#334155;font-size:16.5px;line-height:1.7}
+.theme p+p{margin-top:8px}
+.theme ul{margin:8px 0 0;padding-left:22px}
+.theme li{margin:8px 0;line-height:1.7;font-size:16.5px;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:15px;font-weight:800;color:var(--blue)}
+.scenario{padding:18px;background:var(--card-tint)}
+.scenario b{display:block;font-size:20px;margin-bottom:6px;color:var(--navy)}
+.scenario p{font-size:16px;color:#334155;margin:0;line-height:1.7}
+.scenario.s-down{border-top:5px solid var(--down)}
+.scenario.s-amber{border-top:5px solid var(--amber)}
+.scenario.s-up{border-top:5px solid var(--up)}
+.event{padding:16px 18px}
+.event small{color:var(--muted);font-weight:800;font-size:15px}
+.event p{font-size:16.5px;color:#334155;margin:4px 0 0;line-height:1.7}
+
+/* fact / inference callouts (full-width blocks, never inline) */
+.callout, .callout-fact, .callout-infer, .warn, .note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:16px;
+  line-height:1.7;
+  font-weight:650;
+}
+.callout-fact, .callout.fact{background:var(--soft-blue);border:1px solid #d7e6f8;color:var(--navy)}
+.callout-infer, .callout.infer{background:#f6f7f9;border:1px solid var(--line);color:#334155}
+
+/* amber caution: full-width block, higher-contrast amber than v1 */
+.warn, .caution, .level{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:var(--soft-amber);
+  border:2px solid #ecd7a3;
+  border-left:7px solid var(--amber);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#5c3b00;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:750;
+  margin:10px 0 0;
+}
+.caution h2,.warn h2{margin:0 0 8px;color:var(--amber);font-size:20px}
+.caution ul,.warn ul,.plain ul{margin:8px 0 0;padding-left:22px}
+.caution li,.warn li,.plain li{margin:8px 0}
+.plain{padding:18px}.plain p{margin:0}
+.note{background:var(--soft-blue);border:1px solid #d7e6f8;border-left:7px solid var(--blue);color:#1e3a5f;font-weight:650}
+
+/* judgment box: same navy family as the hero, not a second palette */
+.decision{padding:24px 22px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:none;box-shadow:var(--shadow-hero)}
+.decision h2{margin:0 0 8px;font-size:22px;color:#fff}
+.decision .badge{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:3px 11px;background:#ffd98a;color:#4a3000;margin-bottom:10px}
+.decision p,.decision li{color:#e8eef6;font-size:16.5px;margin:0;line-height:1.7}
+.decision ul{margin:8px 0 0;padding-left:22px;color:#e8eef6}
+.decision li{margin:10px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.decision-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:14px;padding:15px}
+.decision-item small{display:block;color:#acd0f0;font-weight:800;font-size:15px;margin-bottom:3px}
+
+details.orig{margin-top:10px;font-size:15px;color:#334155}
+details.orig summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px}
+details.orig ul{padding-left:20px;margin:8px 0 0}
+details.orig li{margin:5px 0}
+
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#334155;font-size:17px;line-height:1.7}
+
+/* tables: desktop table + mobile cards; never min-width that forces page scroll */
+.tbl{max-width:100%;overflow-x:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-weight:800}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:#334155;overflow-wrap:anywhere;word-break:break-word}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:first-child{font-weight:750;color:var(--ink)}
+.mcards{display:none;gap:10px;margin-top:10px}
+.fincard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fincard h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.fincard .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fincard .kv:first-of-type{border-top:0}
+.fincard .kv span:last-child{font-variant-numeric:tabular-nums;font-weight:750;text-align:right}
+
+*{overflow-wrap:anywhere}
+
+@media(max-width:850px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mtable{display:none !important}
+  .mcards{display:grid}
+  .fincard .kv{flex-direction:column;gap:2px}
+  .fincard .kv span:first-child{flex:none}
+  .fincard .kv span:last-child{text-align:left}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 38px}
+  .hero{padding:26px 20px;border-radius:20px}
+  h1,.hero h1{font-size:clamp(26px,8vw,34px)}
+  .grid2,.grid3,.grid4,.decision-grid{grid-template-columns:1fr}
+  .grid2,.grid4{gap:10px}
+  .metric{padding:14px 14px}
+  .metric b{font-size:21px}
+  .panel,.scenario,.decision{padding:18px 16px}
+  .head{align-items:start;flex-direction:column;gap:0}
+  .nav, .page .nav{margin:14px 0 8px;padding:0}
+}
+
+.callout-fact p,.callout-infer p,.callout-fact li,.callout-infer li{margin:8px 0;line-height:1.7}
+.callout-fact ul,.callout-infer ul,.callout-fact ol{margin:8px 0 0;padding-left:22px}
+ol.risk{margin:0;padding-left:24px}
+ol.risk li{margin:8px 0}
+.decision h2{color:#fff}
+.decision p,.decision li{overflow-wrap:anywhere;color:#e8eef6}
+.decision a{color:#acd0f0}
+.fincard .kv span:last-child{overflow-wrap:anywhere;word-break:break-word}
+.hero h1,.hero .subtitle,.hero .thesis{overflow-wrap:anywhere}
+.footer a,.callout-fact a{color:var(--blue);word-break:break-all}
+.footer p{margin:8px 0}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="hero card">
+  <h1>FactSet Earnings Insight<br>12/18/2026</h1>
+  <p class="subtitle">來源：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf" target="_blank" rel="noopener">EarningsInsight_121826.pdf</a>（上期 12/11；12/25 與 1/1 停刊，下期 1/8）</p>
+  <div class="thesis"><b>解讀</b><br>本週 Q4／CY26／CY27 EPS 同步微降，Fwd P/E 卻回升 0.3，純粹來自股價反彈（FactSet 基準價 7,046.57→7,196.60，<span class="up">+2.13%</span>）。</div>
+</header>
+<nav class="nav" aria-label="頁面導覽">
+  <a href="#cmp">和上週比較</a>
+  <a href="#px">實際收盤價</a>
+  <a href="#risk">風險燈號</a>
+  <a href="#facts">事實整理</a>
+  <a href="#eagle">鷹眼判斷</a>
+  <a href="#watch">觀察焦點</a>
+</nav>
+
+<section class="section" id="cmp">
+  <div class="head"><h2>和上週比較（12/11 → 12/18）</h2></div>
+  <div class="tbl card mtable"><table><thead><tr><th> 指標 </th><th> 上週 </th><th> 本週 </th><th> 變化 </th></tr></thead><tbody><tr><td> Q3 已公布 </td><td> ≈100%（剩 1 家） </td><td> 100%（轉 Q4） </td><td> 收官 </td></tr><tr><td> Q3 EPS／營收成長 </td><td> 33.4%／14.8% </td><td> 33.4%／14.8% </td><td> 持平 </td></tr><tr><td> EPS beat／surprise </td><td> 85%／<span class="up">+3.9%</span> </td><td> 85%／<span class="up">+3.9%</span> </td><td> 持平 </td></tr><tr><td> 營收 beat／surprise </td><td> 75%／<span class="up">+2.2%</span> </td><td> 75%／<span class="up">+2.3%</span> </td><td> <span class="up">+0.1</span>ppt </td></tr><tr><td> Q3 淨利率 </td><td> 15.1% </td><td> 15.1%（Q4 估 14.9%） </td><td> 持平 </td></tr><tr><td> Q4 成長 </td><td> 29.4% </td><td> 29.1% </td><td> <span class="down">−0.3</span>ppt </td></tr><tr><td> Q4 EPS </td><td> 94.89 </td><td> 94.56 </td><td> <span class="down">−0.33</span> </td></tr><tr><td> CY26 </td><td> 34.4%／367.08 </td><td> 34.3%／366.64 </td><td> <span class="down">−0.1</span>ppt／<span class="down">−0.44</span> </td></tr><tr><td> CY27 </td><td> 16.3%／427.75 </td><td> 16.4%／427.68 </td><td> <span class="up">+0.1</span>ppt／<span class="down">−0.07</span> </td></tr><tr><td> Fwd P/E </td><td> 16.6 </td><td> 16.9 </td><td> <span class="up">+0.3</span> </td></tr><tr><td> IT Fwd P/E </td><td> 15.1 </td><td> 15.8 </td><td> <span class="up">+0.7</span> </td></tr></tbody></table></div><div class="mcards"><article class="fincard"><h3> Q3 已公布 </h3><div class="kv"><span> 上週 </span><span> ≈100%（剩 1 家） </span></div><div class="kv"><span> 本週 </span><span> 100%（轉 Q4） </span></div><div class="kv"><span> 變化 </span><span> 收官 </span></div></article><article class="fincard"><h3> Q3 EPS／營收成長 </h3><div class="kv"><span> 上週 </span><span> 33.4%／14.8% </span></div><div class="kv"><span> 本週 </span><span> 33.4%／14.8% </span></div><div class="kv"><span> 變化 </span><span> 持平 </span></div></article><article class="fincard"><h3> EPS beat／surprise </h3><div class="kv"><span> 上週 </span><span> 85%／<span class="up">+3.9%</span> </span></div><div class="kv"><span> 本週 </span><span> 85%／<span class="up">+3.9%</span> </span></div><div class="kv"><span> 變化 </span><span> 持平 </span></div></article><article class="fincard"><h3> 營收 beat／surprise </h3><div class="kv"><span> 上週 </span><span> 75%／<span class="up">+2.2%</span> </span></div><div class="kv"><span> 本週 </span><span> 75%／<span class="up">+2.3%</span> </span></div><div class="kv"><span> 變化 </span><span> <span class="up">+0.1</span>ppt </span></div></article><article class="fincard"><h3> Q3 淨利率 </h3><div class="kv"><span> 上週 </span><span> 15.1% </span></div><div class="kv"><span> 本週 </span><span> 15.1%（Q4 估 14.9%） </span></div><div class="kv"><span> 變化 </span><span> 持平 </span></div></article><article class="fincard"><h3> Q4 成長 </h3><div class="kv"><span> 上週 </span><span> 29.4% </span></div><div class="kv"><span> 本週 </span><span> 29.1% </span></div><div class="kv"><span> 變化 </span><span> <span class="down">−0.3</span>ppt </span></div></article><article class="fincard"><h3> Q4 EPS </h3><div class="kv"><span> 上週 </span><span> 94.89 </span></div><div class="kv"><span> 本週 </span><span> 94.56 </span></div><div class="kv"><span> 變化 </span><span> <span class="down">−0.33</span> </span></div></article><article class="fincard"><h3> CY26 </h3><div class="kv"><span> 上週 </span><span> 34.4%／367.08 </span></div><div class="kv"><span> 本週 </span><span> 34.3%／366.64 </span></div><div class="kv"><span> 變化 </span><span> <span class="down">−0.1</span>ppt／<span class="down">−0.44</span> </span></div></article><article class="fincard"><h3> CY27 </h3><div class="kv"><span> 上週 </span><span> 16.3%／427.75 </span></div><div class="kv"><span> 本週 </span><span> 16.4%／427.68 </span></div><div class="kv"><span> 變化 </span><span> <span class="up">+0.1</span>ppt／<span class="down">−0.07</span> </span></div></article><article class="fincard"><h3> Fwd P/E </h3><div class="kv"><span> 上週 </span><span> 16.6 </span></div><div class="kv"><span> 本週 </span><span> 16.9 </span></div><div class="kv"><span> 變化 </span><span> <span class="up">+0.3</span> </span></div></article><article class="fincard"><h3> IT Fwd P/E </h3><div class="kv"><span> 上週 </span><span> 15.1 </span></div><div class="kv"><span> 本週 </span><span> 15.8 </span></div><div class="kv"><span> 變化 </span><span> <span class="up">+0.7</span> </span></div></article></div>
+  <div class="callout-infer" style="margin-top:12px">
+    <p>解讀：本週 Q4／CY26／CY27 EPS 同步微降，Fwd P/E 卻回升 0.3，純粹來自股價反彈（FactSet 基準價 7,046.57→7,196.60，<span class="up">+2.13%</span>）。</p>
+  </div>
+</section>
+
+<section class="section" id="px">
+  <div class="head"><h2>實際收盤價（美股 12/18 週五）</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li>S&amp;P 500：<b>7,301.33</b>（日 <span class="up">+1.46%</span>；週 <b><span class="up">+3.33%</span></b>，12/11 收 7,066.17）</li>
+      <li>Nasdaq：<b>24,888.18</b>（日 <span class="up">+1.92%</span>；週 <b><span class="up">+5.51%</span></b>，12/11 收 23,587.96）</li>
+      <li>10Y 美債（^TNX）：<b>4.98%</b>（4.979%，週 <b><span class="up">+10</span>bp</b>，4.883→4.979，再度逼近 5%）</li>
+      <li>推算：FactSet 用 7,196.60（12/17 收盤）÷ 16.9 → 隱含 Fwd 12M EPS ≈ <b>425.83</b>（上週 424.49）；週五實際 7,301.33 ÷ 425.83 ≈ <b>17.15</b>（高於報告 16.9，仍低於 5 年均值 19.7 與 10 年均值 19.1）</li>
+      <li>來源：Yahoo Finance（12/18 收盤自算）、<a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-d4b680a5fa081093dd08a4b022ae55ac" target="_blank" rel="noopener">AP News 12/18</a>、<a href="https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/" target="_blank" rel="noopener">Reuters 12/18</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="risk">
+  <div class="head"><h2>風險燈號（vs 上週）</h2></div>
+  <div class="callout-fact">
+    <ol class="risk">
+      <li>1. 🔴 EPS surprise 偏薄：Q3 定案 <span class="up">+3.9%</span>，低於 5 年均值 7.5% → 維持</li>
+      <li>2. 🔴 Mag7 結構反轉與集中度：CY26 Mag7 54.6% vs 493 家 27.6%（含 GOOGL／AMZN Q2 投資收益），但 CY27 Mag7 降至 <b>14.0%</b>，2022 年來首度低於 493 家 <b>17.3%</b>；扣除 NVDA＋MU 後大盤 CY27 成長由 16.4% 驟降至 <b>9.5%</b> → 維持</li>
+      <li>3. 🔴 NVDA 治理：12/17 彈 <span class="up">+11.75%</span> 至 137.77（仍低於 MA50 175.69），但內控重大缺失與出口管制調查尚未結案 → 維持</li>
+      <li>4. 🔴 市場濾網：S&amp;P 7,301 站回 20DMA（7,194），仍低於 <b>200DMA（7,379）</b> 與下彎的 <b>50DMA（7,439）</b> → 維持</li>
+      <li>5. 🟡 利率：10Y 回升至 <b>4.98%</b>（週 <span class="up">+10</span>bp），逼近 5% 門檻 → 維持（偏緊）</li>
+      <li>6. 🟡 CY27 EPS／修正廣度：Q4 <span class="down">−0.33</span>、CY26 <span class="down">−0.44</span>、CY27 <span class="down">−0.07</span> 同步微修；8/11 產業 Q4 盈餘自 9/30 下修；負面指引 48%（54/113）→ 維持</li>
+      <li>7. 🟡 AI 信用／循環融資：FactSet 無信用資料，無法驗證；ORCL 反彈至 120.01（12/17），仍低於 MA200 148.14 → 維持</li>
+      <li>8. 🟢 估值擴張無 EPS：大盤 9/30 來價 <span class="down">−5.9%</span>、Fwd EPS <span class="up">+5.4%</span>；但公用事業（價 <span class="up">+7.6%</span>／Q4 盈餘 <span class="down">−10.5%</span>）、非必需消費（<span class="up">+5.5%</span>／<span class="down">−4.8%</span>）亮黃燈 → 維持</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="facts">
+  <div class="head"><h2>事實整理</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li><b>專題（CY27 前瞻＆評等）</b>：CY27 預估 EPS <span class="up">+16.4%</span>、營收 <span class="up">+9.9%</span>、淨利率 <b>16.4%</b>（2008 年來新高）；8 產業獲利成長（IT 43.1%、醫療 23.0% 領軍），能源 <span class="down">−12.4%</span>、通訊 <span class="down">−7.9%</span>、非必需消費 <span class="down">−4.0%</span> 衰退。全市場 Buy 評等 <b>59.6%</b>（近 2010 年高點），通訊 72%、IT 69% 最高，必需消費 47% 最低；MSFT（95% Buy）進前十。</li>
+      <li><b>Q4 進度</b>：EPS 估 <span class="up">+29.1%</span>（連四季 &gt;25%）、營收 <span class="up">+14.6%</span>、淨利率 14.9%；9/30 以來 Q4 EPS <span class="up">+1.1%</span>（5 年均值 <span class="down">−2.3%</span>），正面指引 59/113（52%，5 年均值 40%）。能源（<span class="up">+147.2%</span>）與 IT（<span class="up">+62.0%</span>，半導體 <span class="up">+131%</span>，排除半導體僅 <span class="up">+20.3%</span>）領跑；工業 <span class="down">−2.4%</span>（排除 BA 為 <span class="up">+14.7%</span>）。</li>
+      <li><b>七巨頭（個股 12/17 收盤，Yahoo 12/18 個股缺值）</b>：CY26 GAAP 仍受 GOOGL／AMZN Q2 投資收益及前期 META $9.89B 訴訟和解、GOOGL $8.7B 股權損失影響。Q4 預估：NVDA 2.73→2.86、AMZN 2.46→2.40。均線位置：<b>META</b>（703.80）與 <b>AMZN</b>（259.43）站回 MA50／MA200，但 MA50 仍下彎；<b>AAPL</b>（328.73）破 MA50 守 MA200；<b>TSLA</b>（376.03）、<b>MSFT</b>（439.20）、<b>GOOGL</b>（279.92）、<b>NVDA</b>（137.77）皆低於 MA50 與 MA200。</li>
+      <li><b>圖表＆勘誤</b>：IT Fwd P/E 15.8 折價 5 年均值 25.2（<span class="down">−37%</span>），必需消費 22.6 vs 20.9 溢價；目標價 9,006.76（上檔 <span class="up">+25.2%</span>，IT <span class="up">+34.1%</span>）；海外營收 41%（IT 54%、公用事業 2%）。近 4 週上修前段：HPE <span class="up">+27.4%</span>、Jabil <span class="up">+22.5%</span>、IP <span class="up">+22.4%</span>、NetApp <span class="up">+22.2%</span>；下修：Lennar <span class="down">−95.8%</span>、Vylor <span class="down">−90.9%</span>、Coinbase <span class="down">−35.4%</span>、Albemarle <span class="down">−30.5%</span>、JNJ <span class="down">−30.3%</span>。內部不一致：p.1 誤植 Q3（應 Q4）、p.6 表格頁碼誤植 p.4（實為 p.7）、p.10 稱上週 29.3%（實為 29.4%）、p.11 寫 20 年 60 季、p.12/13 油價並列 $89.53 與 $90.67。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section decision card" id="eagle">
+  <h2>鷹眼判斷（分析師觀點）</h2>
+  <ul>
+    <li><b>大盤</b>：<b>維持防守，買進清單續降為觀察清單</b>。本週急彈但未站回 200DMA（7,379），且 EPS 微修、10Y 重回 4.98%。分批觀察價（Fwd EPS 425.83）：<b>6,813（16x）</b>、<b>6,600（15.5x）</b>、<b>6,388（15x）</b>，破 6,344 停損；收復 200DMA 才轉正式加碼。</li>
+    <li><b>七巨頭＆AI 半導體</b>：七家 MA50 均未翻揚，無一符合「Close＞MA50＞MA200 且雙均線上揚」。觀察序：<b>AMZN ≈ META＞AAPL＞MSFT＞GOOGL</b>；TSLA 不碰；NVDA 治理調查未明前不追高。IT 獲利集中於 NVDA＋MU（12/18 MU 財報後拉回提醒波動風險）。<b>2330</b>（12/18 收 2,125）守住 2,000 但仍在 MA200（2,247）下，主力加碼仍看 1,750；<b>TSM</b>（357.07）重返 350，觀察能否站穩。</li>
+    <li><b>減碼＆策略</b>：避開價漲盈餘降的公用事業、非必需消費、醫療與高估值必需消費；能源 CY27 衰退不追。<b>Sell put／iron condor 暫停中</b>，改現股分批。</li>
+    <li><b>AI 負面表列</b>：🔴 治理／出口管制（NVDA 未結案）；🟡 利率（10Y 4.98%）、循環融資（無法驗證）、電力（公用事業 Q4 盈餘 <span class="down">−10.5%</span>）、ROI（ORCL 仍低於 MA200）；capex 放緩、CoWoS/HBM、ASIC 競爭本期未見新訊號。</li>
+    <li><b>失效條件</b>：轉多＝站回 200DMA（7,379）＋10Y＜5%＋CY27 EPS 連兩週上修；更空＝10Y＞5.15%＋CY27 連修＋破 6,344。</li>
+  </ul>
+</section>
+
+<section class="section" id="watch">
+  <div class="head"><h2>觀察焦點（台北時間）</h2></div>
+  <div class="callout-fact">
+    <ul>
+      <li><b>12/21–12/26</b>：僅 1 家 S&amp;P 500 公布 Q4，聖誕週量縮。</li>
+      <li><b>12/25、1/1 FactSet 停刊</b>，下期為美東 1/8（台北 <b>2027/1/9 週六</b>）。</li>
+      <li>持續：S&amp;P 500 挑戰 200DMA（7,379）、10Y 5% 關卡、NVDA 調查進展。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>來源：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf" target="_blank" rel="noopener">EarningsInsight_121826.pdf</a>（上期 12/11；12/25 與 1/1 停刊，下期 1/8）；<a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-d4b680a5fa081093dd08a4b022ae55ac" target="_blank" rel="noopener">AP News 12/18</a>、<a href="https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/" target="_blank" rel="noopener">Reuters 12/18</a>；收盤價用 Yahoo Finance（12/18 收盤自算）</p>
+  <p>僅供參考，非投資建議。</p>
+</footer>
+</main>
+</body>
+</html>
